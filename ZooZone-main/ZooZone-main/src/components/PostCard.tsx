@@ -352,7 +352,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
                 <button
                   onClick={() => setWhatToDoOpen((o) => !o)}
                   aria-expanded={whatToDoOpen}
-                  className="inline-flex items-center gap-1.5 bg-white border border-line text-ink-soft hover:text-ink hover:bg-surface-soft text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
+                  className="inline-flex items-center gap-1.5 bg-surface-soft border border-line text-ink-soft hover:text-ink hover:bg-surface-soft text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
                 >
                   Cần làm gì?
                   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform duration-200 ${whatToDoOpen ? 'rotate-180' : ''}`}>

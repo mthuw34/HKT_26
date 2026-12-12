@@ -30,7 +30,7 @@ export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   };
 
   const iconBtn =
-    'relative flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-ink-soft shadow-sm backdrop-blur transition hover:bg-white hover:text-brand';
+    'theme-light relative flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink-soft shadow-[0_6px_18px_-6px_rgba(20,30,90,0.5)] ring-1 ring-line transition hover:text-brand hover:ring-brand/50';
 
   return (
     <header className="mb-6 flex flex-wrap items-center gap-4">
@@ -44,19 +44,19 @@ export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
       </button>
 
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-2xl font-bold text-white drop-shadow-sm sm:text-[28px]">{page.title}</h1>
-        <p className="truncate text-sm text-white/85">{page.subtitle}</p>
+        <h1 className="truncate text-2xl font-bold text-ink drop-shadow-[0_0_14px_rgba(61,123,255,0.45)] sm:text-[28px]">{page.title}</h1>
+        <p className="truncate text-sm text-ink-soft">{page.subtitle}</p>
       </div>
 
       {SHOW_SCAM_TRACKER && (
       <form onSubmit={handleSearch} className="order-last w-full sm:order-none sm:w-72" role="search">
-        <label className="flex items-center gap-2 rounded-full bg-white/35 px-4 py-2 text-white ring-1 ring-white/40 backdrop-blur transition focus-within:bg-white/60 focus-within:text-ink">
+        <label className="flex items-center gap-2 rounded-full theme-light bg-surface px-4 py-2 text-ink ring-1 ring-line transition focus-within:ring-brand/60">
           <MagnifyingGlassIcon className="h-4 w-4 shrink-0" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm trong kho lừa đảo..."
-            className="w-full bg-transparent text-sm placeholder-white/80 outline-none focus:placeholder-muted"
+            className="w-full bg-transparent text-sm placeholder-muted outline-none"
             aria-label="Tìm trong kho lừa đảo"
           />
         </label>
@@ -66,7 +66,7 @@ export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
       <div className="flex items-center gap-2">
         <Link to="/awareness" className={iconBtn} aria-label="Cảnh báo mới">
           <BellIcon className="h-5 w-5" />
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
+          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-surface" />
         </Link>
         <Link to="/assistant" className={iconBtn} aria-label="Hỏi trợ lý AI">
           <ChatBubbleOvalLeftEllipsisIcon className="h-5 w-5" />

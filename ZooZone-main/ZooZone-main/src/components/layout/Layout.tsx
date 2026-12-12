@@ -2,6 +2,7 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
+import Starfield from './Starfield';
 import TopBar from './TopBar';
 
 export default function Layout() {
@@ -9,9 +10,10 @@ export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink lg:p-6">
-      <div className="relative mx-auto min-h-screen max-w-[1440px] overflow-hidden bg-surface-soft lg:min-h-[calc(100vh-3rem)] lg:rounded-[28px] lg:shadow-[0_30px_80px_-30px_rgba(76,82,160,0.35)]">
-        {/* Dải gradient pastel phía trên */}
+    <div className="relative isolate min-h-screen text-ink lg:p-6">
+      <Starfield />
+      <div className="relative mx-auto min-h-screen max-w-[1440px] overflow-hidden lg:min-h-[calc(100vh-3rem)] lg:rounded-[28px] lg:bg-surface/35 lg:shadow-[var(--shadow-card)] transition-colors">
+        {/* Dải tinh vân mờ phía trên */}
         <div className="hero-gradient pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-60" aria-hidden="true" />
 
         <div className="relative flex gap-6 p-4 sm:p-6">
@@ -39,7 +41,7 @@ export default function Layout() {
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
           <button
             type="button"
-            className="absolute inset-0 bg-ink/30 backdrop-blur-sm"
+            className="absolute inset-0 bg-canvas/70 backdrop-blur-sm"
             onClick={() => setMenuOpen(false)}
             aria-label="Đóng menu"
           />
@@ -47,7 +49,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="absolute left-full top-5 z-10 -ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft shadow-md hover:text-ink"
+              className="absolute left-full top-5 z-10 -ml-1 flex h-9 w-9 items-center justify-center theme-light rounded-full bg-surface text-ink-soft shadow-md ring-1 ring-line hover:text-ink"
               aria-label="Đóng menu"
             >
               <XMarkIcon className="h-5 w-5" />

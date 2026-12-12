@@ -690,7 +690,7 @@ export default function Awareness() {
             <button
               onClick={resetFilters}
               disabled={!hasActiveFilters}
-              className="w-full py-3 rounded-lg bg-white border border-line text-ink-soft hover:text-ink hover:bg-surface-soft font-semibold text-base transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed min-h-11"
+              className="w-full py-3 rounded-lg bg-surface-soft border border-line text-ink-soft hover:text-ink hover:bg-surface-soft font-semibold text-base transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed min-h-11"
             >
               Đặt lại tất cả bộ lọc
             </button>
@@ -818,7 +818,7 @@ export default function Awareness() {
                 type="button"
                 onClick={liveNews.refresh}
                 disabled={liveNews.loading}
-                className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:bg-surface-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+                className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-surface-soft px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:bg-surface-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={liveNews.loading ? 'animate-spin' : ''} aria-hidden="true">
                   <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />

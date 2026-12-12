@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-/** Biểu tượng khiên ZooZone (giữ nguyên hình dạng logo cũ, đổi sang tông pastel). */
+/** Biểu tượng khiên ZooZone (giữ nguyên hình dạng logo cũ, tông xanh đêm phát sáng). */
 export function LogoMark({ className = 'h-10 w-10' }: { className?: string }) {
   const id = useId();
   const grad = `${id}-grad`;
@@ -10,13 +10,13 @@ export function LogoMark({ className = 'h-10 w-10' }: { className?: string }) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={grad} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8b6cf6" />
-          <stop offset="55%" stopColor="#e58cf2" />
-          <stop offset="100%" stopColor="#5fd9f2" />
+          <stop offset="0%" stopColor="#9d8bff" />
+          <stop offset="55%" stopColor="#4f8bff" />
+          <stop offset="100%" stopColor="#6fe3ff" />
         </linearGradient>
         <linearGradient id={inner} x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#f1effe" />
+          <stop offset="0%" stopColor="#141b46" />
+          <stop offset="100%" stopColor="#0b1030" />
         </linearGradient>
       </defs>
       <path d="M32 4L54 12.5V30.5C54 44.8 44.5 55.6 32 60C19.5 55.6 10 44.8 10 30.5V12.5L32 4Z" fill={`url(#${grad})`} />

@@ -9,11 +9,11 @@ import {
   GiftIcon,
   PhoneIcon,
   ShieldCheckIcon,
-  SparklesIcon,
   UserIcon,
 } from '@heroicons/react/24/outline';
-import { useEffect, useMemo, useState, type ComponentType, type ReactNode, type SVGProps } from 'react';
+import { useEffect, useState, type ComponentType, type ReactNode, type SVGProps } from 'react';
 import { Link } from 'react-router-dom';
+import { FeatureOrbit, NightHero } from '../components/home/NightHero';
 import { LogoMark } from '../components/layout/Logo';
 import { apiUrl } from '../lib/api';
 import { SHOW_SCAM_TRACKER } from '../lib/features';
@@ -24,20 +24,6 @@ const LIST_TARGET = SHOW_SCAM_TRACKER ? '/tracker' : '/awareness';
 /* ------------------------------------------------------------------ */
 /* Số liệu minh hoạ cho dashboard (chưa có API thống kê ở backend).    */
 /* ------------------------------------------------------------------ */
-
-type Channel = 'email' | 'text' | 'call';
-
-const CHANNEL_TABS: { key: Channel; label: string; icon: ComponentType<SVGProps<SVGSVGElement>> }[] = [
-  { key: 'email', label: 'Email', icon: EnvelopeIcon },
-  { key: 'text', label: 'SMS', icon: DevicePhoneMobileIcon },
-  { key: 'call', label: 'Cuộc gọi', icon: PhoneIcon },
-];
-
-const CHANNEL_STATS: Record<Channel, { checks: number; flagged: number; safeScore: number }> = {
-  email: { checks: 1284, flagged: 312, safeScore: 82 },
-  text: { checks: 2051, flagged: 667, safeScore: 74 },
-  call: { checks: 538, flagged: 141, safeScore: 79 },
-};
 
 const MONTHLY_DETECTIONS = [
   { month: 'T7', value: 140 },
@@ -53,13 +39,6 @@ const SCAM_TYPES = [
   { name: 'Việc làm online', desc: 'Nhiệm vụ “like”, nạp tiền', count: 356, icon: BriefcaseIcon, tone: 'from-[#f3a6ef] to-[#e58cf2]' },
   { name: 'Mạo danh công an', desc: 'Đe doạ điều tra, phạt nguội', count: 241, icon: ShieldCheckIcon, tone: 'from-[#a993ff] to-[#7c63f2]' },
   { name: 'Trúng thưởng, quà tặng', desc: 'Phí nhận quà, link lạ', count: 187, icon: GiftIcon, tone: 'from-[#ffd08a] to-[#fbb46b]' },
-];
-
-const CHANNEL_SHARE = [
-  { label: 'Tin nhắn SMS', value: 46, color: '#5fd9f2' },
-  { label: 'Email', value: 27, color: '#8b6cf6' },
-  { label: 'Cuộc gọi', value: 18, color: '#e58cf2' },
-  { label: 'Mạng xã hội', value: 9, color: '#fbb46b' },
 ];
 
 const QUICK_ACTIONS = [
@@ -80,8 +59,8 @@ const FALLBACK_RECENT: RecentScam[] = [
 
 const TYPE_META: Record<string, { label: string; icon: ComponentType<SVGProps<SVGSVGElement>>; bg: string; fg: string }> = {
   email: { label: 'Email', icon: EnvelopeIcon, bg: 'bg-violet/15', fg: 'text-violet' },
-  text: { label: 'SMS', icon: DevicePhoneMobileIcon, bg: 'bg-aqua/20', fg: 'text-[#1596b3]' },
-  call: { label: 'Cuộc gọi', icon: PhoneIcon, bg: 'bg-pink/20', fg: 'text-[#b23fc4]' },
+  text: { label: 'SMS', icon: DevicePhoneMobileIcon, bg: 'bg-aqua/20', fg: 'text-aqua' },
+  call: { label: 'Cuộc gọi', icon: PhoneIcon, bg: 'bg-pink/20', fg: 'text-pink' },
 };
 
 /* ------------------------------------------------------------------ */
@@ -148,20 +127,20 @@ function AreaChart() {
         <svg viewBox={`0 0 ${W} ${H}`} className="h-40 w-full" role="img" aria-label="Biểu đồ số vụ lừa đảo phát hiện theo tháng">
           <defs>
             <linearGradient id="home-area-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8b6cf6" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#c7b8ff" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#3d7bff" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#9d8bff" stopOpacity="0.03" />
             </linearGradient>
           </defs>
           {[0.25, 0.5, 0.75].map((t) => (
-            <line key={t} x1="0" x2={W} y1={H * t} y2={H * t} stroke="#eceef7" strokeDasharray="3 4" />
+            <line key={t} x1="0" x2={W} y1={H * t} y2={H * t} strokeDasharray="3 4" style={{ stroke: 'var(--color-line)' }} />
           ))}
           <path d={area} fill="url(#home-area-fill)" />
-          <path d={line} fill="none" stroke="#7c63f2" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={peak.x} x2={peak.x} y1={peak.y} y2={H} stroke="#7c63f2" strokeOpacity="0.35" strokeDasharray="3 3" />
-          <circle cx={peak.x} cy={peak.y} r="5" fill="#fff" stroke="#7c63f2" strokeWidth="2.5" />
+          <path d={line} fill="none" stroke="#8fb8ff" strokeWidth="2.5" strokeLinecap="round" style={{ filter: 'drop-shadow(0 0 6px rgba(61,123,255,0.8))' }} />
+          <line x1={peak.x} x2={peak.x} y1={peak.y} y2={H} stroke="#8fb8ff" strokeOpacity="0.35" strokeDasharray="3 3" />
+          <circle cx={peak.x} cy={peak.y} r="5" stroke="#8fb8ff" style={{ fill: 'var(--color-surface)' }} strokeWidth="2.5" />
         </svg>
         <div
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg bg-violet px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-white shadow-[var(--shadow-float)]"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg bg-brand px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-white shadow-[var(--shadow-float)]"
           style={{ left: `${(peak.x / W) * 100}%`, top: `${(peak.y / H) * 100}%`, marginTop: -10 }}
         >
           Đỉnh: {MONTHLY_DETECTIONS[peakIndex].value} vụ
@@ -176,60 +155,9 @@ function AreaChart() {
   );
 }
 
-function DonutChart() {
-  const radius = 42;
-  const circumference = 2 * Math.PI * radius;
-  const total = CHANNEL_SHARE.reduce((s, d) => s + d.value, 0);
-  const gap = 3;
-  const segments = CHANNEL_SHARE.map((d, i) => ({
-    ...d,
-    length: (d.value / total) * circumference,
-    offset: (CHANNEL_SHARE.slice(0, i).reduce((s, x) => s + x.value, 0) / total) * circumference,
-  }));
-
-  return (
-    <div className="flex flex-col items-center gap-5 @[22rem]:flex-row">
-      <div className="relative h-36 w-36 shrink-0">
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" role="img" aria-label="Tỉ lệ lừa đảo theo kênh">
-          {segments.map((d) => (
-            <circle
-              key={d.label}
-              cx="50"
-              cy="50"
-              r={radius}
-              fill="none"
-              stroke={d.color}
-              strokeWidth="11"
-              strokeLinecap="round"
-              strokeDasharray={`${Math.max(d.length - gap, 0)} ${circumference}`}
-              strokeDashoffset={-d.offset}
-            />
-          ))}
-        </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xl font-bold text-ink">{total}%</span>
-          <span className="text-[11px] text-muted">Theo kênh</span>
-        </div>
-      </div>
-      <ul className="w-full space-y-2.5">
-        {CHANNEL_SHARE.map((d) => (
-          <li key={d.label} className="flex items-center gap-2.5 text-sm">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: d.color }} />
-            <span className="flex-1 whitespace-nowrap text-ink-soft">{d.label}</span>
-            <span className="font-semibold text-ink">{d.value}%</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function Home() {
-  const [channel, setChannel] = useState<Channel>('email');
   const [recent, setRecent] = useState<RecentScam[]>(FALLBACK_RECENT);
   const [recentIsLive, setRecentIsLive] = useState(false);
-  const stats = CHANNEL_STATS[channel];
-  const flaggedRate = useMemo(() => Math.round((stats.flagged / stats.checks) * 100), [stats]);
 
   // Lấy các báo cáo mới nhất từ backend; nếu backend chưa chạy thì dùng dữ liệu mẫu.
   useEffect(() => {
@@ -261,82 +189,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-12">
-      {/* ---------------- Cột 1 ---------------- */}
-      <div className="space-y-6 xl:col-span-4">
-        <section className="card p-5">
-          <CardHeader
-            title="Hoạt động kiểm tra"
-            subtitle="Lượt kiểm tra trong 30 ngày qua"
-            action={
-              <Link to="/check" className="text-xs font-semibold text-brand hover:underline">
-                Xem tất cả
-              </Link>
-            }
-          />
-
-          <div className="mb-4 flex gap-1 rounded-xl bg-surface-soft p-1" role="tablist" aria-label="Chọn kênh">
-            {CHANNEL_TABS.map(({ key, label, icon: Icon }) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={channel === key}
-                onClick={() => setChannel(key)}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold whitespace-nowrap transition ${
-                  channel === key ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink-soft'
-                }`}
-              >
-                <Icon className="hidden h-4 w-4 shrink-0 min-[400px]:block" />
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="mb-4 rounded-2xl bg-surface-soft px-4 py-3">
-            <p className="text-xs text-muted">Tổng lượt kiểm tra</p>
-            <p className="mt-0.5 text-2xl font-bold text-ink">{stats.checks.toLocaleString('vi-VN')}</p>
-          </div>
-
-          {/* Thẻ gradient nổi bật */}
-          <div className="card-gradient relative overflow-hidden rounded-2xl p-5 text-white shadow-[var(--shadow-float)]">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/20 blur-2xl" aria-hidden="true" />
-            <div className="flex items-start justify-between">
-              <p className="text-xs font-medium text-white/85">Chỉ số an toàn trung bình</p>
-              <SparklesIcon className="h-5 w-5 text-white/90" />
-            </div>
-            <p className="mt-3 text-4xl font-bold tracking-tight">
-              {stats.safeScore}
-              <span className="text-lg font-medium text-white/80">/100</span>
-            </p>
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/30">
-              <div className="h-full rounded-full bg-white" style={{ width: `${stats.safeScore}%` }} />
-            </div>
-            <div className="mt-4 flex items-end justify-between text-xs">
-              <div>
-                <p className="text-white/75">Phát hiện đáng ngờ</p>
-                <p className="font-semibold">{stats.flagged.toLocaleString('vi-VN')} lượt</p>
-              </div>
-              <div className="text-right">
-                <p className="text-white/75">Tỉ lệ</p>
-                <p className="font-semibold">{flaggedRate}%</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="card p-5">
-          <CardHeader
-            title="Thống kê phát hiện"
-            subtitle="Số vụ lừa đảo ghi nhận theo tháng"
-            action={<span className="rounded-lg bg-surface-soft px-2.5 py-1 text-[11px] font-medium text-ink-soft">6 tháng</span>}
-          />
-          <AreaChart />
-        </section>
-      </div>
-
-      {/* ---------------- Cột 2 ---------------- */}
-      <div className="space-y-6 xl:col-span-4">
+    <>
+    <NightHero />
+    <FeatureOrbit />
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {/* ---------------- Cột trái ---------------- */}
+      <div className="space-y-6">
         <section className="card p-5">
           <CardHeader
             title="Tổng quan"
@@ -376,16 +234,19 @@ export default function Home() {
           </Link>
         </section>
 
-        <section className="card @container p-5">
-          <CardHeader title="Phân bổ theo kênh" subtitle="Tỉ lệ báo cáo theo kênh tiếp cận" />
-          <DonutChart />
+        <section className="card p-5">
+          <CardHeader
+            title="Thống kê phát hiện"
+            subtitle="Số vụ lừa đảo ghi nhận theo tháng"
+            action={<span className="rounded-lg bg-surface-soft px-2.5 py-1 text-[11px] font-medium text-ink-soft">6 tháng</span>}
+          />
+          <AreaChart />
         </section>
       </div>
 
-      {/* ---------------- Cột 3 ---------------- */}
-      <div className="space-y-6 lg:col-span-2 xl:col-span-4">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-1">
-          <section className="card p-5">
+      {/* ---------------- Cột phải ---------------- */}
+      <div className="space-y-6">
+        <section className="card p-5">
             <div className="flex items-center gap-4">
               <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet/15 to-aqua/20">
                 <LogoMark className="h-12 w-12" />
@@ -428,7 +289,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="card p-5">
+        <section className="card p-5">
             <CardHeader
               title="Báo cáo gần đây"
               subtitle={recentIsLive ? 'Cập nhật từ kho dữ liệu' : 'Dữ liệu mẫu (backend chưa kết nối)'}
@@ -459,12 +320,12 @@ export default function Home() {
               })}
             </ul>
           </section>
-        </div>
       </div>
 
-      <p className="text-[11px] text-muted lg:col-span-2 xl:col-span-12">
-        * Các biểu đồ thống kê hiện dùng số liệu minh hoạ.
+      <p className="text-[11px] text-muted lg:col-span-2">
+        * Biểu đồ thống kê hiện dùng số liệu minh hoạ.
       </p>
     </div>
+    </>
   );
 }

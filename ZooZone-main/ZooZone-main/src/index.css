@@ -7,26 +7,81 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
 
-  /* Bảng màu pastel lấy cảm hứng từ dashboard tím – hồng – xanh ngọc */
-  --color-canvas: #e9ecf6;       /* nền trang ngoài cùng */
-  --color-surface: #ffffff;      /* nền card */
-  --color-surface-soft: #f5f6fc; /* nền phụ trong card */
-  --color-line: #eceef7;         /* viền mảnh */
-  --color-ink: #1e2140;          /* chữ chính */
-  --color-ink-soft: #4a4f6e;     /* chữ phụ */
-  --color-muted: #9ea3bd;        /* chữ mờ */
-  --color-brand: #5b5cf0;        /* nút chính (indigo) */
-  --color-brand-dark: #4646d6;
-  --color-violet: #8b6cf6;
-  --color-pink: #e58cf2;
-  --color-aqua: #5fd9f2;
-  --color-peach: #fbb46b;
+  /* Bảng màu động.
+     --day: 0 (trời đêm) → 1 (trời sáng), thay đổi mượt theo độ cuộn → dùng cho bầu trời.
+     --ui : 0 hoặc 1, chuyển nhanh trong 0,5s khi trời qua mức giữa → dùng cho card/chữ,
+            để chữ và nền không cùng lúc ra màu xám (mất tương phản). */
+  --color-canvas: color-mix(in oklab, #e4edff calc(var(--day) * 100%), #04050d); /* nền ngoài cùng */
+  --color-surface: color-mix(in oklab, #ffffff calc(var(--ui) * 100%), #0e1330); /* nền card */
+  --color-surface-soft: color-mix(in oklab, #f2f5fd calc(var(--ui) * 100%), #151b40); /* nền phụ trong card */
+  --color-line: color-mix(in oklab, #dbe2f4 calc(var(--ui) * 100%), #252d5c); /* viền mảnh */
+  --color-ink: color-mix(in oklab, #1b2142 calc(var(--ui) * 100%), #eef1ff); /* chữ chính */
+  --color-ink-soft: color-mix(in oklab, #454f7a calc(var(--ui) * 100%), #b9c0e8); /* chữ phụ */
+  --color-muted: color-mix(in oklab, #7a83a8 calc(var(--ui) * 100%), #8189b8); /* chữ mờ */
+  --color-brand: color-mix(in oklab, #2f63e8 calc(var(--ui) * 100%), #3d7bff); /* nút chính */
+  --color-brand-dark: color-mix(in oklab, #2452c7 calc(var(--ui) * 100%), #2c63e6);
+  --color-violet: color-mix(in oklab, #7c63f2 calc(var(--ui) * 100%), #9d8bff);
+  --color-pink: color-mix(in oklab, #c45ad6 calc(var(--ui) * 100%), #e58cf2);
+  --color-aqua: color-mix(in oklab, #1ba3cc calc(var(--ui) * 100%), #6fe3ff);
+  --color-peach: color-mix(in oklab, #f08c2c calc(var(--ui) * 100%), #fbb46b);
+  --color-glow: color-mix(in oklab, #2f63e8 calc(var(--ui) * 100%), #8fb8ff); /* điểm nhấn phát sáng */
 
-  --shadow-card: 0 10px 30px -12px rgba(76, 82, 160, 0.18);
-  --shadow-float: 0 18px 40px -16px rgba(91, 92, 240, 0.45);
+  /* Màu trạng thái: đêm = nền mờ + chữ sáng, ngày = bảng màu Tailwind gốc */
+  --color-red-50: color-mix(in oklab, #fef2f2 calc(var(--ui) * 100%), rgb(248 113 113 / 0.12));
+  --color-red-100: color-mix(in oklab, #fee2e2 calc(var(--ui) * 100%), rgb(248 113 113 / 0.2));
+  --color-red-200: color-mix(in oklab, #fecaca calc(var(--ui) * 100%), rgb(248 113 113 / 0.35));
+  --color-red-400: color-mix(in oklab, #f87171 calc(var(--ui) * 100%), #f87171);
+  --color-red-600: color-mix(in oklab, #dc2626 calc(var(--ui) * 100%), #fca5a5);
+  --color-red-700: color-mix(in oklab, #b91c1c calc(var(--ui) * 100%), #fecaca);
+  --color-rose-50: color-mix(in oklab, #fff1f2 calc(var(--ui) * 100%), rgb(251 113 133 / 0.12));
+  --color-rose-500: color-mix(in oklab, #f43f5e calc(var(--ui) * 100%), #fb7185);
+  --color-rose-700: color-mix(in oklab, #be123c calc(var(--ui) * 100%), #fecdd3);
+  --color-orange-50: color-mix(in oklab, #fff7ed calc(var(--ui) * 100%), rgb(251 146 60 / 0.12));
+  --color-orange-100: color-mix(in oklab, #ffedd5 calc(var(--ui) * 100%), rgb(251 146 60 / 0.2));
+  --color-orange-200: color-mix(in oklab, #fed7aa calc(var(--ui) * 100%), rgb(251 146 60 / 0.35));
+  --color-orange-700: color-mix(in oklab, #c2410c calc(var(--ui) * 100%), #fed7aa);
+  --color-yellow-50: color-mix(in oklab, #fefce8 calc(var(--ui) * 100%), rgb(250 204 21 / 0.1));
+  --color-yellow-200: color-mix(in oklab, #fef08a calc(var(--ui) * 100%), rgb(250 204 21 / 0.32));
+  --color-yellow-400: color-mix(in oklab, #facc15 calc(var(--ui) * 100%), #facc15);
+  --color-yellow-700: color-mix(in oklab, #a16207 calc(var(--ui) * 100%), #fde68a);
+  --color-green-50: color-mix(in oklab, #f0fdf4 calc(var(--ui) * 100%), rgb(74 222 128 / 0.1));
+  --color-green-200: color-mix(in oklab, #bbf7d0 calc(var(--ui) * 100%), rgb(74 222 128 / 0.32));
+  --color-green-400: color-mix(in oklab, #4ade80 calc(var(--ui) * 100%), #4ade80);
+  --color-green-700: color-mix(in oklab, #15803d calc(var(--ui) * 100%), #bbf7d0);
+  --color-teal-50: color-mix(in oklab, #f0fdfa calc(var(--ui) * 100%), rgb(45 212 191 / 0.1));
+  --color-teal-200: color-mix(in oklab, #99f6e4 calc(var(--ui) * 100%), rgb(45 212 191 / 0.32));
+  --color-teal-700: color-mix(in oklab, #0f766e calc(var(--ui) * 100%), #99f6e4);
+  --color-blue-50: color-mix(in oklab, #eff6ff calc(var(--ui) * 100%), rgb(96 165 250 / 0.12));
+  --color-blue-200: color-mix(in oklab, #bfdbfe calc(var(--ui) * 100%), rgb(96 165 250 / 0.35));
+  --color-blue-700: color-mix(in oklab, #1d4ed8 calc(var(--ui) * 100%), #bfdbfe);
+  --color-sky-200: color-mix(in oklab, #bae6fd calc(var(--ui) * 100%), rgb(56 189 248 / 0.35));
+  --color-sky-700: color-mix(in oklab, #0369a1 calc(var(--ui) * 100%), #bae6fd);
+  --color-purple-50: color-mix(in oklab, #faf5ff calc(var(--ui) * 100%), rgb(192 132 252 / 0.12));
+  --color-purple-200: color-mix(in oklab, #e9d5ff calc(var(--ui) * 100%), rgb(192 132 252 / 0.35));
+  --color-purple-700: color-mix(in oklab, #7e22ce calc(var(--ui) * 100%), #e9d5ff);
+
+  --shadow-card: 0 18px 50px -24px color-mix(in oklab, rgb(76 82 160 / 0.28) calc(var(--ui) * 100%), rgb(0 0 0 / 0.9)), 0 0 0 1px color-mix(in oklab, rgb(120 140 255 / 0.1) calc(var(--ui) * 100%), rgb(120 140 255 / 0.12));
+  --shadow-float: 0 0 24px -2px color-mix(in oklab, rgb(47 99 232 / 0.35) calc(var(--ui) * 100%), rgb(61 123 255 / 0.65)), 0 10px 30px -12px rgb(61 123 255 / 0.55);
+}
+
+@property --ui {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
 
 @layer base {
+  :root {
+    --day: 0;
+    --ui: 0;
+    transition: --ui 0.5s ease;
+  }
+
+  :root[data-sky='day'] {
+    --ui: 1;
+    color-scheme: light;
+  }
+
   *,
   *::before,
   *::after {
@@ -34,6 +89,8 @@
   }
 
   html {
+    color-scheme: dark;
+    scrollbar-color: #2a3366 transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -47,29 +104,161 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
   }
+
+  ::selection {
+    background: rgb(61 123 255 / 0.45);
+    color: #fff;
+  }
 }
 
 @layer components {
-  /* Dải gradient pastel ở đầu khung ứng dụng */
+  /* Vùng luôn dùng màu sáng (thanh bên, các nút chức năng), bất kể trời đêm hay ngày */
+  .theme-light {
+    --color-surface: #ffffff;
+    --color-surface-soft: #f2f5fd;
+    --color-line: #dbe2f4;
+    --color-ink: #1b2142;
+    --color-ink-soft: #454f7a;
+    --color-muted: #7a83a8;
+    --color-brand: #2f63e8;
+    --color-brand-dark: #2452c7;
+    --color-violet: #7c63f2;
+    --color-pink: #c45ad6;
+    --color-aqua: #1ba3cc;
+    --color-peach: #f08c2c;
+    --color-glow: #2f63e8;
+    --color-red-50: #fef2f2;
+    --color-red-100: #fee2e2;
+    --color-red-200: #fecaca;
+    --color-red-400: #f87171;
+    --color-red-600: #dc2626;
+    --color-red-700: #b91c1c;
+    --color-rose-50: #fff1f2;
+    --color-rose-500: #f43f5e;
+    --color-rose-700: #be123c;
+    --color-orange-50: #fff7ed;
+    --color-orange-100: #ffedd5;
+    --color-orange-200: #fed7aa;
+    --color-orange-700: #c2410c;
+    --color-yellow-50: #fefce8;
+    --color-yellow-200: #fef08a;
+    --color-yellow-400: #facc15;
+    --color-yellow-700: #a16207;
+    --color-green-50: #f0fdf4;
+    --color-green-200: #bbf7d0;
+    --color-green-400: #4ade80;
+    --color-green-700: #15803d;
+    --color-teal-50: #f0fdfa;
+    --color-teal-200: #99f6e4;
+    --color-teal-700: #0f766e;
+    --color-blue-50: #eff6ff;
+    --color-blue-200: #bfdbfe;
+    --color-blue-700: #1d4ed8;
+    --color-sky-200: #bae6fd;
+    --color-sky-700: #0369a1;
+    --color-purple-50: #faf5ff;
+    --color-purple-200: #e9d5ff;
+    --color-purple-700: #7e22ce;
+    --shadow-card: 0 14px 40px -20px rgb(20 30 90 / 0.45), 0 0 0 1px rgb(120 140 255 / 0.18);
+    color-scheme: light;
+    color: var(--color-ink);
+  }
+  .theme-light .card,
+  .theme-light.card {
+    background-color: rgb(255 255 255 / 0.94);
+  }
+
+  /* Dải "tinh vân" mờ ở đầu khung ứng dụng */
   .hero-gradient {
     background:
-      radial-gradient(60% 120% at 12% 0%, #8c86ff 0%, transparent 60%),
-      radial-gradient(50% 120% at 48% 10%, #f0a6ee 0%, transparent 65%),
-      radial-gradient(55% 130% at 92% 0%, #7fe3f4 0%, transparent 60%),
-      linear-gradient(90deg, #9b8cff 0%, #f1b4ef 50%, #9fe9f6 100%);
+      radial-gradient(45% 110% at 15% 0%, rgba(61, 123, 255, 0.35) 0%, transparent 70%),
+      radial-gradient(40% 100% at 55% 0%, rgba(157, 139, 255, 0.28) 0%, transparent 70%),
+      radial-gradient(40% 110% at 92% 0%, rgba(111, 227, 255, 0.22) 0%, transparent 70%);
   }
 
-  /* Gradient cho card nổi bật (giống thẻ tín dụng trong mẫu) */
+  /* Card nổi bật: xanh đêm phát sáng */
   .card-gradient {
     background:
-      radial-gradient(80% 90% at 100% 0%, rgba(127, 227, 244, 0.95) 0%, transparent 60%),
-      radial-gradient(70% 90% at 0% 100%, rgba(139, 108, 246, 0.95) 0%, transparent 65%),
-      linear-gradient(135deg, #8b6cf6 0%, #b98cf6 45%, #6fd8f3 100%);
+      radial-gradient(90% 90% at 100% 0%, rgba(111, 227, 255, 0.45) 0%, transparent 60%),
+      radial-gradient(80% 100% at 0% 100%, rgba(157, 139, 255, 0.55) 0%, transparent 65%),
+      linear-gradient(135deg, #1b2a7a 0%, #2a3fb0 50%, #1d6fd6 100%);
+    box-shadow: 0 0 0 1px rgba(143, 184, 255, 0.25) inset;
   }
 
+  /* Card trên nền sao. Không dùng backdrop-filter: nền sao chuyển động
+     liên tục nên làm mờ phía sau sẽ phải tính lại mỗi khung hình (rất nặng). */
   .card {
-    background-color: var(--color-surface);
+    background-color: color-mix(in oklab, var(--color-surface) 90%, transparent);
+    background-image: linear-gradient(180deg, rgb(143 184 255 / 0.05), transparent 40%);
     border-radius: 1.25rem;
     box-shadow: var(--shadow-card);
+  }
+
+  /* Chữ phát sáng xanh */
+  .glow-text {
+    background: linear-gradient(180deg, #e8f0ff 0%, #8fb8ff 45%, #3d7bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(61, 123, 255, 0.55)) drop-shadow(0 0 2px rgba(143, 184, 255, 0.6));
+  }
+
+  /* Ban ngày: chữ phát sáng chuyển sang xanh đậm để đủ tương phản trên trời sáng */
+  :root[data-sky='day'] .glow-text {
+    background-image: linear-gradient(180deg, #6f9dff 0%, #2f63e8 55%, #1d3fae 100%);
+    filter: drop-shadow(0 0 14px rgba(61, 123, 255, 0.35));
+  }
+
+  /* Nút viên thuốc phát sáng */
+  .btn-glow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #4f8bff 0%, #2f63e8 100%);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    box-shadow:
+      0 0 0 1px rgba(170, 200, 255, 0.45) inset,
+      0 0 18px rgba(61, 123, 255, 0.75),
+      0 0 46px rgba(61, 123, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-glow:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 0 0 1px rgba(190, 215, 255, 0.6) inset,
+      0 0 24px rgba(61, 123, 255, 0.95),
+      0 0 64px rgba(61, 123, 255, 0.45);
+  }
+  .btn-glow:focus-visible {
+    outline: 2px solid #cfe0ff;
+    outline-offset: 3px;
+  }
+
+  .sparkle {
+    animation: sparkle-twinkle 3.2s ease-in-out infinite;
+  }
+  .float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .float-slow {
+    animation: none;
   }
 }

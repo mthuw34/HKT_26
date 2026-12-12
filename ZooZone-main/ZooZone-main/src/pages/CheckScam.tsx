@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { EnvelopeIcon, DevicePhoneMobileIcon, PhoneIcon, ExclamationTriangleIcon, LockClosedIcon, CheckCircleIcon, PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { apiUrl } from "../lib/api";
 import { SHOW_SCAM_TRACKER } from "../lib/features";
 
@@ -42,12 +44,35 @@ const RISK_LEVEL_LABELS: Record<"low" | "medium" | "high", string> = {
   high: "Nguy cơ cao",
 };
 
-export default function CheckScam() {
-  const [scamType, setScamType] = useState<"email" | "text" | "call">("email");
+type QuickCheck = { type: "email" | "text" | "call"; content: string };
+const options = [
+  { type: "email", label: "Email", description: "Kiểm tra thư và liên kết", icon: EnvelopeIcon },
+  { type: "text", label: "Tin nhắn SMS", description: "Kiểm tra tin nhắn nhận được", icon: DevicePhoneMobileIcon },
+  { type: "call", label: "Cuộc gọi", description: "Phân tích lời nói, yêu cầu", icon: PhoneIcon },
+] as const;
+const signs = {
+ email: ["Địa chỉ người gửi giả mạo", "Thúc giục xác minh tài khoản", "Tên miền lạ, sai chính tả", "Tệp đính kèm yêu cầu cấp quyền", "Yêu cầu mật khẩu hoặc OTP"],
+ text: ["Mạo danh ngân hàng, giao hàng", "Đường dẫn rút gọn hoặc tên miền lạ", "Dọa khóa tài khoản trong 24 giờ", "Trúng thưởng nhưng phải trả phí", "Yêu cầu nhập OTP qua liên kết"],
+ call: ["Tự xưng công an, ngân hàng", "Đe dọa liên quan vụ án", "Yêu cầu giữ bí mật cuộc gọi", "Hướng dẫn cài ứng dụng lạ", "Yêu cầu chuyển tiền hoặc đọc OTP"],
+};
+const samples = {
+ email: [
+ { label: "Mẫu đáng ngờ · Khóa tài khoản", subject: "Khẩn cấp: Xác minh tài khoản", content: "Tài khoản ngân hàng của quý khách sẽ bị khóa trong 24 giờ. Truy cập http://baomat-nganhang.top và nhập mật khẩu, OTP để xác minh ngay." },
+ { label: "Mẫu thông thường · Lịch họp", subject: "Lịch họp nhóm tuần tới", content: "Chào bạn, nhóm mình họp lúc 9 giờ sáng thứ Hai tại phòng họp tầng 2. Bạn xem trước tài liệu đã thống nhất và phản hồi nếu cần đổi lịch nhé." }],
+ text: [
+ { label: "Mẫu đáng ngờ · Giả mạo ngân hàng", subject: "", content: "[VCB] Tai khoan cua quy khach se bi khoa sau 24h. Xac minh ngay tai http://vcb-xacthuc.top" },
+ { label: "Mẫu thông thường · Hẹn gặp", subject: "", content: "Chiều nay mình gặp lúc 17 giờ ở quán cà phê cũ nhé. Nếu đến muộn thì nhắn mình biết nha." }],
+ call: [
+ { label: "Mẫu đáng ngờ · Mạo danh công an", subject: "", content: "Người gọi tự xưng công an, nói tôi liên quan vụ rửa tiền. Họ yêu cầu giữ bí mật, cài ứng dụng lạ và chuyển 20 triệu vào tài khoản an toàn để xác minh, nếu không sẽ bị bắt." },
+ { label: "Mẫu thông thường · Xác nhận lịch", subject: "", content: "Nhân viên phòng khám gọi xác nhận lịch khám răng lúc 10 giờ ngày mai. Họ hỏi tôi có đến đúng giờ không, không yêu cầu chuyển tiền hoặc đọc OTP." }],
+};
+function CheckScamPage({ initial }: { initial?: QuickCheck }) {
+  const safeInitial = initial && ["email", "text", "call"].includes(initial.type) && typeof initial.content === "string" ? initial : undefined;
+  const [scamType, setScamType] = useState<"email" | "text" | "call">(() => safeInitial?.type ?? "email");
   const [subject, setSubject] = useState("");
-  const [body, setBody] = useState("");
-  const [textMessage, setTextMessage] = useState("");
-  const [callDescription, setCallDescription] = useState("");
+  const [body, setBody] = useState(() => safeInitial?.type === "email" ? safeInitial.content.slice(0, 5000) : "");
+  const [textMessage, setTextMessage] = useState(() => safeInitial?.type === "text" ? safeInitial.content.slice(0, 5000) : "");
+  const [callDescription, setCallDescription] = useState(() => safeInitial?.type === "call" ? safeInitial.content.slice(0, 5000) : "");
   const [isLoading, setIsLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("Đang phân tích...");
   const [error, setError] = useState<string | null>(null);
@@ -328,13 +353,27 @@ export default function CheckScam() {
     }
   };
 
+  const followupRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (showFollowup) followupRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else if (result) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [result, showFollowup]);
+  const reset = () => {
+    handleScamTypeChange("email");
+    setReportTitle(""); setReportContent(""); setReportEmail(""); setReportAdditionalInfo("");
+    setIsChatLoading(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const step = showFollowup ? 2 : result ? 3 : 1;
+
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-7xl w-full min-w-0 mx-auto text-ink [overflow-wrap:anywhere]">
 
       {/* Màn hình chờ khi đang phân tích */}
       {isLoading && (
-        <div className="fixed inset-0 bg-ink/30 backdrop-blur-sm z-50 flex items-center justify-center">
-          <div className="card p-8 max-w-md w-full mx-4">
+        <div role="status" aria-live="polite" className="fixed inset-0 bg-canvas/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="card p-5 sm:p-7 max-w-md w-full shadow-[var(--shadow-float)]">
             <div className="flex flex-col items-center">
               <div className="relative w-20 h-20 mb-6">
                 <div className="absolute inset-0 border-4 border-line rounded-full"></div>
@@ -354,44 +393,16 @@ export default function CheckScam() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="card p-8">
+      <header className="mb-7"><p className="mb-2 text-sm font-semibold text-brand">Kiểm tra trước, an tâm hơn</p><h1 className="text-3xl font-bold sm:text-4xl">Nội dung này có lừa đảo không?</h1><p className="mt-3 text-ink-soft">Nhận diện dấu hiệu đáng ngờ và tìm cách xử lý an toàn.</p></header>
+      <div className="grid gap-6 lg:grid-cols-12">
+      <main className="min-w-0 lg:col-span-8">
+      <ol aria-label="Tiến trình kiểm tra" className="mb-6 flex gap-2 rounded-2xl border border-line bg-surface p-3 sm:p-4">{["Nhập nội dung", "Làm rõ", "Kết quả"].map((label, i) => <li key={label} aria-current={step === i + 1 ? "step" : undefined} className={`flex flex-1 min-w-0 items-center gap-2 text-xs sm:text-sm ${step === i + 1 ? "text-brand font-semibold" : "text-muted"}`}><span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${step === i + 1 ? "bg-brand text-white" : "bg-surface-soft"}`}>{i + 1}</span><span>{label}{i === 1 && !showFollowup && <span className="block text-xs font-normal">Nếu cần</span>}</span>{i < 2 && <span aria-hidden="true" className="ml-auto">&rarr;</span>}</li>)}</ol>
+      <form onSubmit={handleSubmit} className="card p-5 sm:p-7 shadow-[var(--shadow-card)]">
         {/* Chọn loại nội dung kiểm tra */}
         <div className="mb-8">
           <label className="block text-sm font-semibold text-ink-soft mb-4">Loại nội dung cần kiểm tra</label>
-          <div className="flex flex-wrap gap-6">
-            <label className="flex items-center cursor-pointer group">
-              <input
-                type="radio"
-                name="scamType"
-                value="email"
-                checked={scamType === "email"}
-                onChange={(e) => handleScamTypeChange(e.target.value as "email")}
-                className="w-4 h-4 text-brand bg-surface-soft border-line focus:ring-brand/20 focus:ring-2"
-              />
-              <span className="ml-2 text-ink-soft group-hover:text-brand transition-colors">Email</span>
-            </label>
-            <label className="flex items-center cursor-pointer group">
-              <input
-                type="radio"
-                name="scamType"
-                value="text"
-                checked={scamType === "text"}
-                onChange={(e) => handleScamTypeChange(e.target.value as "text")}
-                className="w-4 h-4 text-brand bg-surface-soft border-line focus:ring-brand/20 focus:ring-2"
-              />
-              <span className="ml-2 text-ink-soft group-hover:text-brand transition-colors">Tin nhắn SMS</span>
-            </label>
-            <label className="flex items-center cursor-pointer group">
-              <input
-                type="radio"
-                name="scamType"
-                value="call"
-                checked={scamType === "call"}
-                onChange={(e) => handleScamTypeChange(e.target.value as "call")}
-                className="w-4 h-4 text-brand bg-surface-soft border-line focus:ring-brand/20 focus:ring-2"
-              />
-              <span className="ml-2 text-ink-soft group-hover:text-brand transition-colors">Cuộc gọi điện thoại</span>
-            </label>
+          <div role="radiogroup" aria-label="Loại nội dung cần kiểm tra" className="grid gap-3 sm:grid-cols-3">
+            {options.map(({ type, label, description, icon: Icon }) => <button key={type} type="button" role="radio" aria-checked={scamType === type} onClick={() => handleScamTypeChange(type)} className={`min-w-0 rounded-xl border border-line p-4 text-left focus-visible:outline-2 focus-visible:outline-brand ${scamType === type ? "ring-2 ring-brand bg-brand/10" : "bg-surface-soft hover:border-brand"}`}><Icon className="mb-3 h-6 w-6 text-brand" /><span className="block font-semibold text-ink">{label}</span><span className="mt-1 block text-xs text-ink-soft">{description}</span></button>)}
           </div>
         </div>
 
@@ -408,7 +419,7 @@ export default function CheckScam() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Nhập dòng tiêu đề email đáng ngờ"
-                className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
+                className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all"
                 required
               />
             </div>
@@ -422,9 +433,10 @@ export default function CheckScam() {
                 onChange={(e) => setBody(e.target.value)}
                 placeholder="Dán toàn bộ nội dung email tại đây (nên xóa mật khẩu, số tài khoản hoặc thông tin nhạy cảm trước khi gửi)"
                 rows={10}
-                className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-y"
+                className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all resize-y"
                 required
               />
+                <p className="mt-1 text-right text-xs text-muted">{(body).length.toLocaleString("vi-VN")} ký tự</p>
             </div>
           </div>
         )}
@@ -441,9 +453,10 @@ export default function CheckScam() {
               onChange={(e) => setTextMessage(e.target.value)}
               placeholder="Dán nội dung tin nhắn bạn nhận được vào đây"
               rows={8}
-              className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-y"
+              className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all resize-y"
               required
             />
+                <p className="mt-1 text-right text-xs text-muted">{(textMessage).length.toLocaleString("vi-VN")} ký tự</p>
           </div>
         )}
 
@@ -459,18 +472,21 @@ export default function CheckScam() {
               onChange={(e) => setCallDescription(e.target.value)}
               placeholder="Mô tả chi tiết cuộc gọi: người gọi tự xưng là ai, họ nói gì, yêu cầu bạn làm gì (cài app, cung cấp OTP, chuyển tiền...)?"
               rows={10}
-              className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-y"
+              className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all resize-y"
               required
             />
+                <p className="mt-1 text-right text-xs text-muted">{(callDescription).length.toLocaleString("vi-VN")} ký tự</p>
           </div>
         )}
 
         {/* Nút gửi phân tích */}
+        <div className="mt-3 flex justify-end"><button type="button" onClick={() => { setSubject(""); setBody(""); setTextMessage(""); setCallDescription(""); }} className="text-sm font-medium text-brand hover:underline">Xoá nội dung</button></div>
+        <p className="mt-5 flex items-start gap-2 text-xs text-ink-soft"><LockClosedIcon className="h-4 w-4 shrink-0" />Không gửi mật khẩu, OTP, số tài khoản</p>
         <div className="mt-8">
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="btn-glow w-full py-3 px-6 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <span className="flex items-center justify-center gap-2">
@@ -496,7 +512,7 @@ export default function CheckScam() {
 
       {/* Các câu hỏi làm rõ tình huống */}
       {showFollowup && result && result.followup && (
-        <div className="mt-8 card p-8">
+        <div ref={followupRef} className="mt-8 card scroll-mt-6 p-5 sm:p-7">
           <h2 className="text-2xl font-bold text-ink mb-4">Cung cấp thêm ngữ cảnh để đánh giá chính xác hơn</h2>
           <p className="text-ink-soft mb-6">{result.followup.message}</p>
 
@@ -511,9 +527,10 @@ export default function CheckScam() {
                   onChange={(e) => updateFollowupResponse(index, e.target.value)}
                   placeholder="Nhập câu trả lời của bạn..."
                   rows={3}
-                  className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-y"
+                  className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all resize-y"
                   required
                 />
+                <p className="mt-1 text-right text-xs text-muted">{(followupResponses[index] || "").length.toLocaleString("vi-VN")} ký tự</p>
               </div>
             ))}
           </div>
@@ -522,7 +539,7 @@ export default function CheckScam() {
             <button
               onClick={handleFollowupSubmit}
               disabled={isLoading}
-              className="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="btn-glow w-full py-3 px-6 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -536,47 +553,27 @@ export default function CheckScam() {
                 "Nhận phân tích nâng cao từ AI"
               )}
             </button>
+            <button type="button" onClick={() => { setShowFollowup(false); setError(null); }} disabled={isLoading} className="mt-3 w-full rounded-xl border border-line bg-surface-soft py-3 text-sm font-semibold text-ink">Bỏ qua, xem kết quả ngay</button>
           </div>
         </div>
       )}
 
       {/* Hiển thị kết quả phân tích */}
       {result && !showFollowup && (
-        <div className="mt-8 card p-8">
-          <div className="flex items-center justify-between mb-6">
+        <div ref={resultRef} className="mt-8 card scroll-mt-6 p-5 sm:p-7">
+          <div className="mb-6 flex flex-wrap items-center gap-5">
+            <div role="img" aria-label={`Điểm rủi ro: ${result.risk_score} trên 100`} className="relative h-32 w-32 shrink-0"><svg viewBox="0 0 120 120" fill="none" className="h-full w-full -rotate-90"><circle cx="60" cy="60" r="50" strokeWidth="9" className="stroke-line" /><circle cx="60" cy="60" r="50" strokeWidth="9" strokeLinecap="round" strokeDasharray={Math.PI * 100} strokeDashoffset={Math.PI * 100 * (1 - Math.max(0, Math.min(100, result.risk_score)) / 100)} className={result.risk_level === "low" ? "stroke-green-400" : result.risk_level === "medium" ? "stroke-yellow-400" : "stroke-red-400"} /></svg><div className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-3xl font-bold">{result.risk_score}</span><span className="text-xs text-muted">trên 100</span></div></div>
+            <div className="min-w-0 flex-1">
             <h2 className="text-2xl font-bold text-ink">Kết quả phân tích</h2>
             {result.enhanced_by_ai && (
               <span className="px-3 py-1 bg-purple-50 border border-purple-200 text-purple-700 rounded-full text-sm font-semibold">
                 ✨ AI nâng cao
               </span>
             )}
-          </div>
-
-          {/* Điểm rủi ro */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-semibold text-ink-soft">
-                Điểm rủi ro ({RISK_LEVEL_LABELS[result.risk_level] || result.risk_level})
-              </span>
-              <span className={`text-2xl font-bold px-4 py-1 rounded-lg border ${getRiskColor(result.risk_level)}`}>
-                {result.risk_score}/100
-              </span>
-            </div>
-            <div className="w-full bg-surface-soft rounded-full h-3 overflow-hidden">
-              <div
-                className={`h-full transition-all duration-500 ${
-                  result.risk_level === "low"
-                    ? "bg-green-400"
-                    : result.risk_level === "medium"
-                    ? "bg-yellow-400"
-                    : "bg-red-400"
-                }`}
-                style={{ width: `${result.risk_score}%` }}
-              />
+              <div className="mt-3">            <span className={`rounded-full border px-3 py-1 text-sm font-semibold ${getRiskColor(result.risk_level)}`}>{RISK_LEVEL_LABELS[result.risk_level]}</span></div>
             </div>
           </div>
 
-          {/* Kết luận */}
           <div className={`mb-6 p-4 rounded-lg border ${getRiskColor(result.risk_level)}`}>
             <h3 className="font-semibold mb-2">Kết luận</h3>
             <p className="text-sm">{result.verdict}</p>
@@ -592,7 +589,7 @@ export default function CheckScam() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
               Gửi báo cáo lừa đảo
-            </button>
+            </button><div className="mt-3 flex flex-wrap gap-3"><Link to="/assistant" className="rounded-xl border border-line bg-surface-soft px-4 py-3 text-sm font-semibold text-brand">Hỏi Trợ lý AI</Link><button type="button" onClick={reset} className="rounded-xl border border-line bg-surface-soft px-4 py-3 text-sm font-semibold text-ink">Kiểm tra nội dung khác</button></div>
           </div>
 
           {/* Danh sách từ khóa / dấu hiệu đáng ngờ */}
@@ -603,7 +600,7 @@ export default function CheckScam() {
                 {result.matched_keywords.map((keyword, index) => (
                   <span
                     key={index}
-                    className="px-3 py-1 bg-orange-50 border border-orange-200 text-orange-700 rounded-full text-sm"
+                    className="max-w-full px-3 py-1 bg-orange-50 border border-orange-200 text-orange-700 rounded-full text-sm"
                   >
                     {keyword}
                   </span>
@@ -618,7 +615,7 @@ export default function CheckScam() {
             <ul className="space-y-2">
               {result.recommendations.map((rec, index) => (
                 <li key={index} className="flex items-start text-ink-soft text-sm">
-                  <span className="text-brand mr-2">•</span>
+                  <CheckCircleIcon className="mr-2 h-5 w-5 shrink-0 text-green-600" />
                   <span>{rec}</span>
                 </li>
               ))}
@@ -644,10 +641,10 @@ export default function CheckScam() {
                         className={`max-w-[80%] rounded-lg px-4 py-2 ${
                           msg.role === "user"
                             ? "bg-brand text-white"
-                            : "bg-surface-soft text-ink-soft border border-line"
+                            : "bg-surface-soft text-ink border border-line"
                         }`}
                       >
-                        <p className="text-sm">{msg.message}</p>
+                        <p className="whitespace-pre-wrap text-sm">{msg.message}</p>
                       </div>
                     </div>
                   ))}
@@ -665,24 +662,22 @@ export default function CheckScam() {
                 </div>
               )}
 
-              <form onSubmit={handleChatSubmit} className="flex gap-2">
+              <form onSubmit={handleChatSubmit} className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Nhập câu hỏi về kết quả phân tích này..."
                   disabled={isChatLoading}
-                  className="flex-1 px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all disabled:opacity-50"
+                  className="min-w-0 flex-1 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={isChatLoading || !chatInput.trim()}
                   aria-label="Gửi câu hỏi"
-                  className="px-6 py-3 bg-brand hover:bg-brand-dark text-white font-semibold rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="rounded-xl bg-brand px-5 py-3 font-semibold text-white transition-all hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                  </svg>
+                  <PaperAirplaneIcon className="h-5 w-5" />
                 </button>
               </form>
             </div>
@@ -691,10 +686,17 @@ export default function CheckScam() {
       )}
 
       {/* Hộp thoại gửi báo cáo lừa đảo */}
+      </main>
+      <aside className="min-w-0 space-y-5 self-start lg:col-span-4 lg:sticky lg:top-6">
+        <section className="card p-5 sm:p-7"><h2 className="mb-2 text-lg font-semibold">Dấu hiệu cần chú ý</h2><p className="mb-4 text-xs font-medium text-brand">{SCAM_TYPE_LABELS[scamType]}</p><ul className="space-y-4">{signs[scamType].map(sign => <li key={sign} className="flex items-start gap-3 text-sm text-ink-soft"><ExclamationTriangleIcon className="h-5 w-5 shrink-0 text-peach" /><span>{sign}</span></li>)}</ul></section>
+        <section className="card p-5 sm:p-7"><h2 className="mb-2 text-lg font-semibold">Thử với ví dụ mẫu</h2><p className="mb-4 text-sm text-ink-soft">Chọn mẫu để điền nội dung và thử phân tích.</p><div className="space-y-3">{samples[scamType].map(sample => <button type="button" key={sample.label} onClick={() => { handleScamTypeChange(scamType); setSubject(sample.subject); if (scamType === "email") setBody(sample.content); else if (scamType === "text") setTextMessage(sample.content); else setCallDescription(sample.content); }} className="w-full rounded-xl border border-line bg-surface-soft p-4 text-left hover:border-brand focus-visible:outline-2 focus-visible:outline-brand"><span className="text-sm font-semibold">{sample.label}</span><span className="mt-2 block line-clamp-2 text-xs text-ink-soft">{sample.content}</span></button>)}</div></section>
+        <section className="rounded-2xl border border-red-200 bg-red-50 p-5 sm:p-7"><ExclamationTriangleIcon className="mb-3 h-7 w-7 text-red-700" /><h2 className="text-lg font-bold text-red-700">Đã lỡ chuyển tiền / cung cấp OTP?</h2><a href="tel:113" className="my-4 inline-block rounded-xl border border-red-200 bg-red-100 px-4 py-2 font-bold text-red-700">Gọi 113</a><p className="text-sm text-red-700">Báo tin nhắn/cuộc gọi lừa đảo: 156 hoặc 5656</p><Link to="/assistant" className="mt-4 inline-block text-sm font-semibold text-brand underline">Hỏi Trợ lý AI</Link></section>
+      </aside>
+      </div>
       {showReportModal && (
-        <div className="fixed inset-0 bg-ink/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="card max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-line">
+        <div className="fixed inset-0 bg-canvas/75 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div role="dialog" aria-modal="true" aria-label="Gửi báo cáo lừa đảo" className="card max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[var(--shadow-float)]">
+            <div className="p-5 sm:p-7 border-b border-line">
               <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold text-ink">Gửi báo cáo lừa đảo</h2>
                 <button
@@ -712,7 +714,7 @@ export default function CheckScam() {
               </p>
             </div>
 
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-7 space-y-4">
               {reportError && (
                 <div className="bg-red-50 border border-red-200 rounded-lg p-3">
                   <p className="text-red-700 text-sm font-medium">Lỗi: {reportError}</p>
@@ -774,7 +776,7 @@ export default function CheckScam() {
                       value={reportTitle}
                       onChange={(e) => setReportTitle(e.target.value)}
                       placeholder="Mô tả ngắn gọn về vụ lừa đảo"
-                      className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
+                      className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all"
                       required
                     />
                   </div>
@@ -789,9 +791,10 @@ export default function CheckScam() {
                       onChange={(e) => setReportContent(e.target.value)}
                       placeholder="Nội dung email/tin nhắn/cuộc gọi lừa đảo (đã xóa thông tin cá nhân nhạy cảm)"
                       rows={6}
-                      className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-y"
+                      className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all resize-y"
                       required
                     />
+                <p className="mt-1 text-right text-xs text-muted">{(reportContent).length.toLocaleString("vi-VN")} ký tự</p>
                   </div>
 
                   {/* Email liên hệ (không bắt buộc) */}
@@ -804,7 +807,7 @@ export default function CheckScam() {
                       value={reportEmail}
                       onChange={(e) => setReportEmail(e.target.value)}
                       placeholder="Không bắt buộc; không nên dùng email tài khoản ngân hàng nhạy cảm"
-                      className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
+                      className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all"
                     />
                   </div>
 
@@ -818,8 +821,9 @@ export default function CheckScam() {
                       onChange={(e) => setReportAdditionalInfo(e.target.value)}
                       placeholder="Thông tin người gửi, đường link hoặc bối cảnh nhận được (đã xóa thông tin nhạy cảm)"
                       rows={3}
-                      className="w-full px-4 py-3 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all resize-y"
+                      className="w-full min-w-0 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all resize-y"
                     />
+                <p className="mt-1 text-right text-xs text-muted">{(reportAdditionalInfo).length.toLocaleString("vi-VN")} ký tự</p>
                   </div>
 
                   {/* Hiển thị loại hình lừa đảo */}
@@ -831,10 +835,10 @@ export default function CheckScam() {
                   </div>
 
                   {/* Các nút thao tác gửi báo cáo */}
-                  <div className="flex gap-3 pt-4">
+                  <div className="flex flex-col gap-3 pt-4 sm:flex-row">
                     <button
                       onClick={() => setShowReportModal(false)}
-                      className="flex-1 px-6 py-3 bg-white hover:bg-surface-soft text-ink-soft border border-line font-semibold rounded-lg transition-all"
+                      className="flex-1 px-6 py-3 bg-surface-soft hover:bg-line text-ink-soft border border-line font-semibold rounded-lg transition-all"
                     >
                       Hủy
                     </button>
@@ -864,4 +868,10 @@ export default function CheckScam() {
       )}
     </div>
   );
+}
+
+export default function CheckScam() {
+  const location = useLocation();
+  const quick = (location.state as { quickCheck?: QuickCheck } | null)?.quickCheck;
+  return <CheckScamPage key={quick ? location.key : "default"} initial={quick} />;
 }

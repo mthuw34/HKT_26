@@ -167,7 +167,7 @@ export default function ScamTracker() {
             className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all ${
               selectedCategory === category
                 ? 'bg-brand text-white'
-                : 'bg-white text-ink-soft border border-line hover:bg-surface-soft'
+                : 'bg-surface-soft text-ink-soft border border-line hover:bg-surface-soft'
             }`}
           >
             <span className="text-2xl">{getCategoryIcon(category)}</span>
@@ -249,7 +249,7 @@ export default function ScamTracker() {
           </div>
           <button
             onClick={resetToBrowse}
-            className="px-4 py-2 bg-white hover:bg-surface-soft text-ink-soft border border-line font-semibold rounded-lg transition-all"
+            className="px-4 py-2 bg-surface-soft hover:bg-line text-ink-soft border border-line font-semibold rounded-lg transition-all"
           >
             Xem tất cả
           </button>
