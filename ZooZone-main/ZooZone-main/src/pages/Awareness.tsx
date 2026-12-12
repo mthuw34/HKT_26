@@ -492,7 +492,7 @@ export default function Awareness() {
 
   return (
     <div>
-      {/* ── Page header (tiêu đề trang nằm ở TopBar) ─────────────────────── */}
+      {/* ── Đầu trang (tiêu đề trang nằm ở TopBar) ───────────────────────── */}
       <header className="mb-6">
         <div className="flex flex-wrap items-start justify-end gap-4">
 
@@ -535,9 +535,9 @@ export default function Awareness() {
         )}
       </header>
 
-      {/* ── 2-col layout: sidebar + main ─────────────────────────────────── */}
+      {/* ── Bố cục 2 cột: thanh lọc bên trái + nội dung chính ──────────── */}
       <div className="flex flex-col md:flex-row gap-6 items-start">
-        {/* ── LEFT SIDEBAR ─────────────────────────────────────────────── */}
+        {/* ── THANH LỌC BÊN TRÁI ──────────────────────────────────────── */}
         <aside aria-label="Bộ lọc bài viết" className="w-full md:w-64 shrink-0 md:sticky md:top-20">
           <button
             onClick={() => setSidebarOpen((o) => !o)}
@@ -565,7 +565,7 @@ export default function Awareness() {
             id="sidebar-filters"
             className={`${sidebarOpen ? 'block' : 'hidden'} md:block card p-5 space-y-6`}
           >
-            {/* Search */}
+            {/* Tìm kiếm */}
             <div>
               <label htmlFor="awareness-search" className="block text-sm font-semibold text-ink-soft mb-2">
                 Tìm kiếm
@@ -580,7 +580,7 @@ export default function Awareness() {
               />
             </div>
 
-            {/* Content Type */}
+            {/* Loại nội dung */}
             <fieldset>
               <legend className="text-sm font-semibold text-ink-soft mb-2">Loại nội dung</legend>
               <div className="space-y-1">
@@ -598,7 +598,7 @@ export default function Awareness() {
               </div>
             </fieldset>
 
-            {/* Risk level */}
+            {/* Mức độ rủi ro */}
             {viewMode !== 'learn' && (
               <fieldset>
                 <legend className="text-sm font-semibold text-ink-soft mb-2">Mức độ rủi ro</legend>
@@ -618,7 +618,7 @@ export default function Awareness() {
               </fieldset>
             )}
 
-            {/* Category */}
+            {/* Danh mục */}
             {allCategories.length > 0 && (
               <fieldset>
                 <legend className="text-sm font-semibold text-ink-soft mb-2">Danh mục</legend>
@@ -638,7 +638,7 @@ export default function Awareness() {
               </fieldset>
             )}
 
-            {/* Time range */}
+            {/* Khoảng thời gian */}
             {viewMode !== 'learn' && (
               <fieldset>
                 <legend className="text-sm font-semibold text-ink-soft mb-2">Khoảng thời gian</legend>
@@ -667,7 +667,7 @@ export default function Awareness() {
               </fieldset>
             )}
 
-            {/* Sort */}
+            {/* Sắp xếp */}
             <div>
               <label htmlFor="sort-select" className="block text-sm font-semibold text-ink-soft mb-2">
                 Sắp xếp theo
@@ -686,7 +686,7 @@ export default function Awareness() {
               </select>
             </div>
 
-            {/* Reset */}
+            {/* Đặt lại bộ lọc */}
             <button
               onClick={resetFilters}
               disabled={!hasActiveFilters}
@@ -697,9 +697,9 @@ export default function Awareness() {
           </div>
         </aside>
 
-        {/* ── MAIN CONTENT ─────────────────────────────────────────────── */}
+        {/* ── NỘI DUNG CHÍNH ────────────────────────────────────────────── */}
         <main className="flex-1 min-w-0 space-y-8">
-          {/* ── Guidance panel ─────────────────────────────────────────── */}
+          {/* ── Khung hướng dẫn xử lý ──────────────────────────────────── */}
           <section
             aria-label="Cần làm gì khi nhận được tin nhắn đáng ngờ"
             className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden"
@@ -829,7 +829,7 @@ export default function Awareness() {
             </div>
           )}
 
-          {/* ── Top stories ─────────────────────────────────────────────── */}
+          {/* ── Tin nổi bật ─────────────────────────────────────────────── */}
           {viewMode !== 'learn' && leadStory && (
             <section aria-label="Tin nổi bật" className="mb-0">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-ink-soft mb-3">
@@ -850,7 +850,7 @@ export default function Awareness() {
             </section>
           )}
 
-          {/* ── Post grid ──────────────────────────────────────────────── */}
+          {/* ── Lưới bài viết ───────────────────────────────────────────── */}
           <section aria-label="Cảnh báo lừa đảo và tài liệu học tập">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div role="group" aria-label="Chế độ xem" className="flex rounded-lg border border-line overflow-hidden text-sm font-semibold">

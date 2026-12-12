@@ -1,18 +1,18 @@
 """
-Synthetic scam data generator
+Trình tạo dữ liệu lừa đảo mẫu mô phỏng
 """
 from datetime import datetime
 import json
 
 class ScamDataFetcher:
-    """Generate synthetic scam data based on real-world patterns"""
+    """Tạo dữ liệu lừa đảo mẫu dựa trên các kịch bản thực tế."""
     
     def __init__(self):
         self.scams = []
     
     def add_phishing_examples(self, limit=100):
         """
-        Add synthetic phishing scam examples based on real-world patterns
+        Thêm các ví dụ email lừa đảo mẫu dựa trên kịch bản thực tế.
         """
         print("[Phishing] Adding synthetic phishing examples...")
         
@@ -125,12 +125,12 @@ class ScamDataFetcher:
     
     def add_common_scam_examples(self):
         """
-        Add commonly reported scam patterns
+        Thêm các kịch bản lừa đảo thường gặp.
         """
         print("[Common Scams] Adding known scam patterns...")
         
         common_scams = [
-            # Email Scams
+            # Lừa đảo qua Email
             {
                 'source': 'Manual',
                 'title': 'IRS Tax Refund Notification',
@@ -159,7 +159,7 @@ class ScamDataFetcher:
                 'fetched_date': datetime.now().isoformat()
             },
             
-            # SMS/Text Scams
+            # Lừa đảo qua tin nhắn SMS
             {
                 'source': 'Manual',
                 'title': 'Package Delivery Failure',
@@ -188,7 +188,7 @@ class ScamDataFetcher:
                 'fetched_date': datetime.now().isoformat()
             },
             
-            # Phone Call Scams
+            # Lừa đảo qua cuộc gọi điện thoại
             {
                 'source': 'Manual',
                 'title': 'IRS Collections Call',
@@ -235,7 +235,7 @@ class ScamDataFetcher:
                 'fetched_date': datetime.now().isoformat()
             },
             
-            # Cryptocurrency Scams
+            # Lừa đảo tiền mã hóa
             {
                 'source': 'Manual',
                 'title': 'Crypto Investment Opportunity',
@@ -255,7 +255,7 @@ class ScamDataFetcher:
                 'fetched_date': datetime.now().isoformat()
             },
             
-            # More Email Scams
+            # Các mẫu lừa đảo Email bổ sung
             {
                 'source': 'Manual',
                 'title': 'Venmo Security Warning',
@@ -374,7 +374,7 @@ class ScamDataFetcher:
                 'fetched_date': datetime.now().isoformat()
             },
             
-            # More Text/SMS Scams
+            # Các mẫu lừa đảo tin nhắn SMS bổ sung
             {
                 'source': 'Manual',
                 'title': 'Free Gift Card Offer',
@@ -466,7 +466,7 @@ class ScamDataFetcher:
                 'fetched_date': datetime.now().isoformat()
             },
             
-            # More Phone Call Scams
+            # Các mẫu lừa đảo cuộc gọi bổ sung
             {
                 'source': 'Manual',
                 'title': 'Medicare Benefits Scam',
@@ -591,28 +591,28 @@ class ScamDataFetcher:
         return len(common_scams)
     
     def get_all_scams(self):
-        """Return all fetched scams"""
+        """Trả về toàn bộ danh sách vụ lừa đảo đã tạo."""
         return self.scams
     
     def save_to_json(self, filename='scam_data.json'):
-        """Save scam data to JSON file"""
+        """Lưu danh sách vụ lừa đảo ra tệp JSON."""
         with open(filename, 'w', encoding='utf-8') as f:
             json.dump(self.scams, f, indent=2, ensure_ascii=False)
         print(f"[SAVE] Saved {len(self.scams)} scams to {filename}")
 
 
 def main():
-    """Generate synthetic scam data"""
+    """Tạo tập dữ liệu lừa đảo mẫu."""
     fetcher = ScamDataFetcher()
     
-    # Generate synthetic scams
+    # Tạo các mẫu lừa đảo mô phỏng
     phish_count = fetcher.add_phishing_examples(limit=10)
     common_count = fetcher.add_common_scam_examples()
     
     total = phish_count + common_count
     print(f"\n[SUMMARY] Total scams generated: {total}")
     
-    # Save to file
+    # Lưu ra tệp JSON
     fetcher.save_to_json('scam_data.json')
     
     return fetcher.get_all_scams()

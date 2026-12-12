@@ -158,7 +158,7 @@ export default function ScamTracker() {
   return (
     <div>
 
-      {/* Category Selection */}
+      {/* Bộ lọc theo danh mục */}
       <div className="flex flex-wrap gap-4 mb-8">
         {(['all', 'email', 'text', 'call'] as ScamCategory[]).map((category) => (
           <button
@@ -176,9 +176,9 @@ export default function ScamTracker() {
         ))}
       </div>
 
-      {/* Search Tools */}
+      {/* Công cụ tìm kiếm */}
       <div className="grid lg:grid-cols-2 gap-6 mb-8">
-        {/* Find Similar Scams */}
+        {/* Tìm các vụ lừa đảo tương tự */}
         <div className="card p-6">
           <h3 className="text-lg font-semibold text-ink mb-3 flex items-center gap-2">
             🔍 Tìm lừa đảo tương tự
@@ -205,7 +205,7 @@ export default function ScamTracker() {
           </button>
         </div>
 
-        {/* Search by Company */}
+        {/* Tra cứu theo tổ chức / thương hiệu */}
         <div className="card p-6">
           <h3 className="text-lg font-semibold text-ink mb-3 flex items-center gap-2">
             🏢 Tra cứu theo tổ chức / thương hiệu
@@ -231,7 +231,7 @@ export default function ScamTracker() {
         </div>
       </div>
 
-      {/* Show active search indicator and reset button */}
+      {/* Hiển thị chế độ tìm kiếm đang bật và nút đặt lại */}
       {searchMode !== 'browse' && (
         <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -256,14 +256,14 @@ export default function ScamTracker() {
         </div>
       )}
 
-      {/* Error banner */}
+      {/* Thông báo lỗi */}
       {errorMessage && (
         <div className="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
           <p className="text-red-700 text-sm font-medium">Lỗi tải dữ liệu: {errorMessage}</p>
         </div>
       )}
 
-      {/* Scams List */}
+      {/* Danh sách vụ lừa đảo */}
       {loading ? (
         <div className="text-center text-ink-soft py-12">
           Đang tải dữ liệu lừa đảo...

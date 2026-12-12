@@ -6,11 +6,11 @@ import json
 
 load_dotenv()
 
-# Initialize Firebase
+# Khởi tạo Firebase
 def initialize_firebase():
-    """Initialize Firebase Admin SDK"""
+    """Khởi tạo Firebase Admin SDK."""
     if not firebase_admin._apps:
-        # Check if service account key path is provided
+        # Kiểm tra xem có đường dẫn tệp khóa tài khoản dịch vụ không
         service_account_path = os.getenv("FIREBASE_SERVICE_ACCOUNT_KEY")
         
         if service_account_path and os.path.exists(service_account_path):
@@ -18,7 +18,7 @@ def initialize_firebase():
             firebase_admin.initialize_app(cred)
             print("[FIREBASE] Initialized with service account key")
         else:
-            # Try to use service account JSON from environment variable
+            # Thử đọc chuỗi JSON tài khoản dịch vụ từ biến môi trường
             service_account_json = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON")
             if service_account_json:
                 try:
@@ -35,9 +35,9 @@ def initialize_firebase():
     
     return firestore.client()
 
-# Get Firestore client
+# Lấy kết nối Firestore
 def get_firestore_client():
-    """Get Firestore client instance"""
+    """Trả về đối tượng Firestore client."""
     try:
         if not firebase_admin._apps:
             return initialize_firebase()

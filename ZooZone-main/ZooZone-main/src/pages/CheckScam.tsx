@@ -56,12 +56,12 @@ export default function CheckScam() {
   const [followupResponses, setFollowupResponses] = useState<string[]>([]);
   const [sessionId, setSessionId] = useState<string | null>(null);
 
-  // Chat state
+  // Trạng thái khung trò chuyện AI
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "assistant"; message: string }>>([]);
   const [chatInput, setChatInput] = useState("");
   const [isChatLoading, setIsChatLoading] = useState(false);
 
-  // Report scam state
+  // Trạng thái hộp thoại báo cáo lừa đảo
   const [showReportModal, setShowReportModal] = useState(false);
   const [reportTitle, setReportTitle] = useState("");
   const [reportContent, setReportContent] = useState("");
@@ -331,7 +331,7 @@ export default function CheckScam() {
   return (
     <div className="max-w-4xl mx-auto">
 
-      {/* Loading Overlay */}
+      {/* Màn hình chờ khi đang phân tích */}
       {isLoading && (
         <div className="fixed inset-0 bg-ink/30 backdrop-blur-sm z-50 flex items-center justify-center">
           <div className="card p-8 max-w-md w-full mx-4">
@@ -355,7 +355,7 @@ export default function CheckScam() {
       )}
 
       <form onSubmit={handleSubmit} className="card p-8">
-        {/* Scam Type Selection */}
+        {/* Chọn loại nội dung kiểm tra */}
         <div className="mb-8">
           <label className="block text-sm font-semibold text-ink-soft mb-4">Loại nội dung cần kiểm tra</label>
           <div className="flex flex-wrap gap-6">
@@ -395,7 +395,7 @@ export default function CheckScam() {
           </div>
         </div>
 
-        {/* Email Fields */}
+        {/* Các trường nhập cho Email */}
         {scamType === "email" && (
           <div className="space-y-6">
             <div>
@@ -429,7 +429,7 @@ export default function CheckScam() {
           </div>
         )}
 
-        {/* Text Message Field */}
+        {/* Trường nhập cho tin nhắn SMS */}
         {scamType === "text" && (
           <div>
             <label htmlFor="textMessage" className="block text-sm font-semibold text-ink-soft mb-2">
@@ -447,7 +447,7 @@ export default function CheckScam() {
           </div>
         )}
 
-        {/* Phone Call Description */}
+        {/* Mô tả cuộc gọi điện thoại */}
         {scamType === "call" && (
           <div>
             <label htmlFor="callDescription" className="block text-sm font-semibold text-ink-soft mb-2">
@@ -465,7 +465,7 @@ export default function CheckScam() {
           </div>
         )}
 
-        {/* Submit Button */}
+        {/* Nút gửi phân tích */}
         <div className="mt-8">
           <button
             type="submit"
@@ -487,14 +487,14 @@ export default function CheckScam() {
         </div>
       </form>
 
-      {/* Error Display */}
+      {/* Hiển thị thông báo lỗi */}
       {error && (
         <div className="mt-6 bg-red-50 border border-red-200 rounded-lg p-4">
           <p className="text-red-700 font-medium">Lỗi: {error}</p>
         </div>
       )}
 
-      {/* Follow-up Questions */}
+      {/* Các câu hỏi làm rõ tình huống */}
       {showFollowup && result && result.followup && (
         <div className="mt-8 card p-8">
           <h2 className="text-2xl font-bold text-ink mb-4">Cung cấp thêm ngữ cảnh để đánh giá chính xác hơn</h2>
@@ -540,7 +540,7 @@ export default function CheckScam() {
         </div>
       )}
 
-      {/* Results Display */}
+      {/* Hiển thị kết quả phân tích */}
       {result && !showFollowup && (
         <div className="mt-8 card p-8">
           <div className="flex items-center justify-between mb-6">
@@ -552,7 +552,7 @@ export default function CheckScam() {
             )}
           </div>
 
-          {/* Risk Score */}
+          {/* Điểm rủi ro */}
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-semibold text-ink-soft">
@@ -576,13 +576,13 @@ export default function CheckScam() {
             </div>
           </div>
 
-          {/* Verdict */}
+          {/* Kết luận */}
           <div className={`mb-6 p-4 rounded-lg border ${getRiskColor(result.risk_level)}`}>
             <h3 className="font-semibold mb-2">Kết luận</h3>
             <p className="text-sm">{result.verdict}</p>
           </div>
 
-          {/* Report Scam Button */}
+          {/* Nút mở hộp thoại báo cáo lừa đảo */}
           <div className="mb-6">
             <button
               onClick={openReportModal}
@@ -595,7 +595,7 @@ export default function CheckScam() {
             </button>
           </div>
 
-          {/* Matched Keywords */}
+          {/* Danh sách từ khóa / dấu hiệu đáng ngờ */}
           {result.matched_keywords.length > 0 && (
             <div className="mb-6">
               <h3 className="font-semibold text-ink-soft mb-3">Dấu hiệu / Từ khóa đáng ngờ phát hiện được</h3>
@@ -612,7 +612,7 @@ export default function CheckScam() {
             </div>
           )}
 
-          {/* Recommendations */}
+          {/* Khuyến nghị an toàn */}
           <div>
             <h3 className="font-semibold text-ink-soft mb-3">Khuyến nghị an toàn</h3>
             <ul className="space-y-2">
@@ -625,7 +625,7 @@ export default function CheckScam() {
             </ul>
           </div>
 
-          {/* Chat Interface */}
+          {/* Khung hỏi đáp với trợ lý AI */}
           {sessionId && (
             <div className="mt-8 pt-8 border-t border-line">
               <h3 className="font-semibold text-ink mb-4 flex items-center gap-2">
@@ -690,7 +690,7 @@ export default function CheckScam() {
         </div>
       )}
 
-      {/* Report Scam Modal */}
+      {/* Hộp thoại gửi báo cáo lừa đảo */}
       {showReportModal && (
         <div className="fixed inset-0 bg-ink/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="card max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -764,7 +764,7 @@ export default function CheckScam() {
                 </div>
               ) : (
                 <>
-                  {/* Title */}
+                  {/* Tiêu đề */}
                   <div>
                     <label className="block text-sm font-semibold text-ink-soft mb-2">
                       Tiêu đề vụ lừa đảo *
@@ -779,7 +779,7 @@ export default function CheckScam() {
                     />
                   </div>
 
-                  {/* Content */}
+                  {/* Nội dung */}
                   <div>
                     <label className="block text-sm font-semibold text-ink-soft mb-2">
                       Nội dung lừa đảo *
@@ -794,7 +794,7 @@ export default function CheckScam() {
                     />
                   </div>
 
-                  {/* Email (Optional) */}
+                  {/* Email liên hệ (không bắt buộc) */}
                   <div>
                     <label className="block text-sm font-semibold text-ink-soft mb-2">
                       Email liên hệ (Không bắt buộc)
@@ -808,7 +808,7 @@ export default function CheckScam() {
                     />
                   </div>
 
-                  {/* Additional Info (Optional) */}
+                  {/* Thông tin bổ sung (không bắt buộc) */}
                   <div>
                     <label className="block text-sm font-semibold text-ink-soft mb-2">
                       Thông tin bổ sung (Không bắt buộc)
@@ -822,7 +822,7 @@ export default function CheckScam() {
                     />
                   </div>
 
-                  {/* Scam Type Display */}
+                  {/* Hiển thị loại hình lừa đảo */}
                   <div className="bg-surface-soft border border-line rounded-lg p-4">
                     <p className="text-sm text-ink-soft">
                       Loại hình lừa đảo:{" "}
@@ -830,7 +830,7 @@ export default function CheckScam() {
                     </p>
                   </div>
 
-                  {/* Submit Buttons */}
+                  {/* Các nút thao tác gửi báo cáo */}
                   <div className="flex gap-3 pt-4">
                     <button
                       onClick={() => setShowReportModal(false)}

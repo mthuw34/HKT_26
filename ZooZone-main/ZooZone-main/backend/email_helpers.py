@@ -6,7 +6,7 @@ import pandas as pd
 import joblib
 import os
 
-# Load the email model
+# Nạp mô hình phân loại email lừa đảo
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "models/email_model.joblib")
 try:
     email_model = joblib.load(MODEL_PATH)

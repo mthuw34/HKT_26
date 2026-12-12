@@ -1,5 +1,5 @@
 """
-Populate Firebase with scam data and generate embeddings
+Nạp dữ liệu lừa đảo mẫu và tạo vector nhúng (embedding) vào Firebase Firestore
 """
 import sys
 from datetime import datetime
@@ -9,7 +9,7 @@ from firebase_config import get_firestore_client
 from fetch_scam_data import ScamDataFetcher
 
 class ScamDatabasePopulator:
-    """Populate Firebase with scam data"""
+    """Nạp dữ liệu lừa đảo vào Firebase Firestore."""
     
     def __init__(self):
         self.db = get_firestore_client()
@@ -21,26 +21,26 @@ class ScamDatabasePopulator:
         print("[EMBEDDING] Model loaded successfully")
     
     def generate_scam_id(self, content, scam_type):
-        """Generate unique ID for scam based on content"""
+        """Tạo mã định danh duy nhất cho vụ lừa đảo dựa trên nội dung."""
         content_hash = hashlib.md5(f"{scam_type}:{content}".encode()).hexdigest()
         return content_hash[:16]
     
     def generate_embedding(self, text):
-        """Generate embedding vector for text"""
+        """Tạo vector nhúng (embedding) cho văn bản."""
         embedding = self.embedding_model.encode(text)
-        return embedding.tolist()  # Convert numpy array to list for Firestore
+        return embedding.tolist()  # Chuyển mảng numpy sang danh sách để lưu vào Firestore
     
     def populate_scam(self, scam_data):
-        """Add a single scam to database with embedding"""
+        """Thêm một vụ lừa đảo kèm vector nhúng vào cơ sở dữ liệu."""
         try:
-            # Generate unique ID
+            # Tạo mã định danh duy nhất
             scam_id = self.generate_scam_id(scam_data['content'], scam_data['type'])
             
-            # Check if already exists
+            # Kiểm tra xem bản ghi đã tồn tại hay chưa
             doc_ref = self.db.collection('scams').document(scam_id)
             existing_doc = doc_ref.get()
             if existing_doc.exists:
-                # Increment report count for duplicate scam
+                # Tăng số lượt báo cáo nếu phát hiện vụ lừa đảo trùng lặp
                 existing_data = existing_doc.to_dict()
                 current_count = existing_data.get('report_count', 1)
                 doc_ref.update({
@@ -49,35 +49,35 @@ class ScamDatabasePopulator:
                     'updated_at': datetime.now()
                 })
                 print(f"[UPDATE] Duplicate scam detected, report count now {current_count + 1}: {scam_data.get('title', '')[:50]}...")
-                return True  # Still counts as a successful operation
+                return True  # Vẫn tính là thao tác thành công
             
-            # Generate embedding
+            # Tạo vector nhúng
             text_for_embedding = f"{scam_data.get('title', '')} {scam_data['content']}"
             embedding = self.generate_embedding(text_for_embedding)
             
-            # Prepare document
+            # Chuẩn bị tài liệu lưu trữ
             scam_doc = {
                 'scam_id': scam_id,
                 'title': scam_data.get('title', 'Untitled'),
                 'content': scam_data['content'],
-                'type': scam_data['type'],  # email, text, call
+                'type': scam_data['type'],  # Loại: email, text, call
                 'source': scam_data.get('source', 'Unknown'),
                 'category': scam_data.get('category', 'uncategorized'),
                 'url': scam_data.get('url', ''),
-                'embedding': embedding,  # 384-dimensional vector
+                'embedding': embedding,  # Vector 384 chiều
                 'embedding_model': 'all-MiniLM-L6-v2',
-                'report_count': 1,  # Initial report count
+                'report_count': 1,  # Số lượt báo cáo ban đầu
                 'first_reported': datetime.now(),
                 'last_reported': datetime.now(),
                 'published_date': scam_data.get('published_date', datetime.now().isoformat()),
                 'created_at': datetime.now(),
                 'updated_at': datetime.now(),
-                'is_verified': True,  # Seed data is verified
+                'is_verified': True,  # Dữ liệu mẫu mặc định đã xác minh
                 'severity': self._calculate_severity(scam_data),
                 'keywords': self._extract_keywords(scam_data['content'])
             }
             
-            # Add to Firestore
+            # Lưu vào Firestore
             doc_ref.set(scam_doc)
             print(f"[ADD] Added: {scam_data.get('title', '')[:60]}...")
             return True
@@ -87,29 +87,29 @@ class ScamDatabasePopulator:
             return False
     
     def _calculate_severity(self, scam_data):
-        """Calculate severity score (1-10) based on scam characteristics"""
-        severity = 5  # Base severity
+        """Tính điểm mức độ nghiêm trọng (1-10) dựa trên đặc điểm vụ lừa đảo."""
+        severity = 5  # Mức độ cơ bản
         
         content_lower = scam_data['content'].lower()
         
-        # High urgency indicators
+        # Dấu hiệu thúc giục khẩn cấp
         urgent_words = ['urgent', 'immediate', 'now', 'today', 'asap', '24 hours', 'expires']
         severity += sum(1 for word in urgent_words if word in content_lower)
         
-        # Threat indicators
+        # Dấu hiệu đe dọa
         threat_words = ['suspended', 'locked', 'arrest', 'legal action', 'lawsuit', 'penalty']
         severity += sum(1.5 for word in threat_words if word in content_lower)
         
-        # Financial indicators
+        # Dấu hiệu liên quan đến tài chính
         financial_words = ['payment', 'credit card', 'bank account', 'social security', 'wire transfer']
         severity += sum(1 for word in financial_words if word in content_lower)
         
-        # Cap at 10
+        # Giới hạn tối đa là 10
         return min(int(severity), 10)
     
     def _extract_keywords(self, content):
-        """Extract relevant keywords from content"""
-        # Common scam-related keywords
+        """Trích xuất các từ khóa liên quan từ nội dung."""
+        # Các từ khóa lừa đảo phổ biến
         keyword_list = [
             'suspended', 'verify', 'urgent', 'click here', 'account', 
             'password', 'security', 'update', 'payment', 'refund',
@@ -120,10 +120,10 @@ class ScamDatabasePopulator:
         
         content_lower = content.lower()
         found_keywords = [kw for kw in keyword_list if kw in content_lower]
-        return found_keywords[:10]  # Limit to top 10
+        return found_keywords[:10]  # Giới hạn tối đa 10 từ khóa
     
     def populate_all_scams(self, scams_data):
-        """Populate database with all scams"""
+        """Nạp toàn bộ danh sách vụ lừa đảo vào cơ sở dữ liệu."""
         success_count = 0
         total = len(scams_data)
         
@@ -138,7 +138,7 @@ class ScamDatabasePopulator:
         return success_count
     
     def create_initial_stats(self):
-        """Create initial database statistics"""
+        """Khởi tạo bản ghi thống kê ban đầu trong cơ sở dữ liệu."""
         try:
             stats_ref = self.db.collection('stats').document('overview')
             stats_ref.set({
@@ -157,9 +157,9 @@ class ScamDatabasePopulator:
             print(f"[ERROR] Failed to create stats: {e}")
     
     def update_stats(self):
-        """Update database statistics"""
+        """Cập nhật số liệu thống kê trong cơ sở dữ liệu."""
         try:
-            # Count scams by type
+            # Đếm số vụ lừa đảo theo từng loại
             scams_ref = self.db.collection('scams')
             
             total_scams = len(list(scams_ref.stream()))
@@ -168,7 +168,7 @@ class ScamDatabasePopulator:
             text_count = len(list(scams_ref.where('type', '==', 'text').stream()))
             call_count = len(list(scams_ref.where('type', '==', 'call').stream()))
             
-            # Update stats
+            # Cập nhật tài liệu thống kê
             stats_ref = self.db.collection('stats').document('overview')
             stats_ref.update({
                 'total_scams': total_scams,
@@ -187,12 +187,12 @@ class ScamDatabasePopulator:
 
 
 def main():
-    """Main function to fetch and populate scam data"""
+    """Hàm chính tải và nạp dữ liệu lừa đảo mẫu."""
     print("=" * 60)
     print("SCAM DATABASE POPULATION SCRIPT")
     print("=" * 60)
     
-    # Step 1: Fetch scam data
+    # Bước 1: Tạo dữ liệu lừa đảo mẫu
     print("\n[STEP 1] Loading synthetic scam examples...")
     fetcher = ScamDataFetcher()
     fetcher.add_phishing_examples(limit=20)
@@ -201,18 +201,18 @@ def main():
     scams = fetcher.get_all_scams()
     fetcher.save_to_json('scam_data.json')
     
-    # Step 2: Initialize Firebase and populate
+    # Bước 2: Khởi tạo Firebase và nạp dữ liệu
     print("\n[STEP 2] Initializing Firebase and generating embeddings...")
     try:
         populator = ScamDatabasePopulator()
         
-        # Create initial stats
+        # Khởi tạo thống kê ban đầu
         populator.create_initial_stats()
         
-        # Populate scams
+        # Nạp danh sách vụ lừa đảo
         success_count = populator.populate_all_scams(scams)
         
-        # Update statistics
+        # Cập nhật lại số liệu thống kê
         if success_count > 0:
             populator.update_stats()
         

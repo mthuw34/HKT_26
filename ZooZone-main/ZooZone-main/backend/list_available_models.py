@@ -1,5 +1,5 @@
 """
-List all available Gemini/Gemma models
+Liệt kê tất cả các mô hình Gemini/Gemma khả dụng theo API key
 """
 import os
 from google import genai

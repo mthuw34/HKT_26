@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 
-// ─── Shared types ────────────────────────────────────────────────────────────
+// ─── Kiểu dữ liệu dùng chung ──────────────────────────────────────────────────
 
 export type RiskLevel = 'Low' | 'Medium' | 'High';
 
@@ -23,7 +23,7 @@ export interface AlertCardData {
   isFeatured?: boolean;
 }
 
-// ─── Types ───────────────────────────────────────────────────────────────────
+// ─── Kiểu dữ liệu ─────────────────────────────────────────────────────────────
 
 export type PostType = 'news' | 'guide' | 'checklist' | 'case_study' | 'stats';
 
@@ -36,7 +36,7 @@ export interface PostCardData extends AlertCardData {
   richContent?: React.ReactNode;
 }
 
-// ─── Constants ───────────────────────────────────────────────────────────────
+// ─── Hằng số ──────────────────────────────────────────────────────────────────
 
 const TYPE_META: Record<PostType, { label: string; color: string; chipClass: string }> = {
   news: {
@@ -117,7 +117,7 @@ const CATEGORY_GUIDANCE: Record<string, { n: string; text: string }[]> = {
   ],
 };
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+// ─── Hàm hỗ trợ ───────────────────────────────────────────────────────────────
 
 function timeAgo(isoString?: string): string {
   if (!isoString || isoString === 'TBD') return '';
@@ -145,7 +145,7 @@ function getDomain(url: string): string {
   }
 }
 
-// ─── Placeholder media icons ─────────────────────────────────────────────────
+// ─── Biểu tượng thay thế khi chưa có ảnh ──────────────────────────────────────
 
 function MediaIcon({ postType }: { postType: PostType }) {
   const meta = TYPE_META[postType];
@@ -192,7 +192,7 @@ function MediaIcon({ postType }: { postType: PostType }) {
   );
 }
 
-// ─── Tag chips ────────────────────────────────────────────────────────────────
+// ─── Nhãn thẻ (Tag chips) ────────────────────────────────────────────────────
 
 function Chip({ label, className }: { label: string; className: string }) {
   return (
@@ -231,7 +231,7 @@ function TagRow({ item }: { item: PostCardData }) {
   );
 }
 
-// ─── PostCard ─────────────────────────────────────────────────────────────────
+// ─── Thành phần PostCard ──────────────────────────────────────────────────────
 
 interface PostCardProps {
   item: PostCardData;
@@ -268,7 +268,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
       } card overflow-hidden transition-colors duration-200`}
       aria-label={item.title}
     >
-      {/* ── Media area ─────────────────────────────────────────────────── */}
+      {/* ── Khu vực hình ảnh ──────────────────────────────────────────── */}
       <div
         className={`relative ${
           isHeadline ? 'w-24 shrink-0' : `${mediaH} shrink-0`
@@ -290,7 +290,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
         <div className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-surface/80 to-transparent pointer-events-none" />
       </div>
 
-      {/* ── Body ───────────────────────────────────────────────────────── */}
+      {/* ── Nội dung thẻ ──────────────────────────────────────────────── */}
       <div className="flex flex-col flex-1 p-4 gap-2 min-w-0">
         <h3
           className={`font-bold text-ink leading-snug ${

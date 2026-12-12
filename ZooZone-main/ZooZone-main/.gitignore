@@ -1,4 +1,4 @@
-# Logs
+# Tệp nhật ký (Logs)
 logs
 *.log
 npm-debug.log*
@@ -13,24 +13,24 @@ dist-ssr
 output/
 *.local
 
-# Local/generated review artifacts
+# Tệp tạo cục bộ / báo cáo rà soát
 AUDIT_REPORT.md
 settings.json
 src/feed.txt
 
-# Python
+# Môi trường Python
 venv
 __pycache__
 *.py[cod]
 *$py.class
 .env
 
-# Firebase / Local DB
+# Firebase và cơ sở dữ liệu cục bộ
 serviceAccountKey*.json
 scam_data.json
 backend/data/*.db
 
-# Editor directories and files
+# Thư mục và tệp của trình soạn thảo
 .vscode/*
 !.vscode/extensions.json
 .idea
