@@ -5,6 +5,7 @@ import {
   CircleStackIcon,
   HomeIcon,
   PhoneIcon,
+  PuzzlePieceIcon,
   QrCodeIcon,
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline';
@@ -27,6 +28,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
   { to: '/assistant', label: 'Trợ lý AI', icon: ChatBubbleLeftRightIcon },
   { to: '/tracker', label: 'Kho lừa đảo', icon: CircleStackIcon },
   { to: '/awareness', label: 'Cảnh báo & Kiến thức', icon: BellAlertIcon, badge: 'Mới' },
+  { to: '/game', label: 'Trò chơi mô phỏng', icon: PuzzlePieceIcon },
 ];
 
 const NAV_ITEMS = ALL_NAV_ITEMS.filter((item) => SHOW_SCAM_TRACKER || item.to !== '/tracker');

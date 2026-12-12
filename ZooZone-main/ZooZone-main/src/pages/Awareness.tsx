@@ -538,7 +538,7 @@ export default function Awareness() {
       {/* ── Bố cục 2 cột: thanh lọc bên trái + nội dung chính ──────────── */}
       <div className="flex flex-col md:flex-row gap-6 items-start">
         {/* ── THANH LỌC BÊN TRÁI ──────────────────────────────────────── */}
-        <aside aria-label="Bộ lọc bài viết" className="w-full md:w-64 shrink-0 md:sticky md:top-20">
+        <aside aria-label="Bộ lọc bài viết" className="w-full md:w-64 shrink-0">
           <button
             onClick={() => setSidebarOpen((o) => !o)}
             aria-expanded={sidebarOpen}
@@ -831,7 +831,7 @@ export default function Awareness() {
 
           {/* ── Tin nổi bật ─────────────────────────────────────────────── */}
           {viewMode !== 'learn' && leadStory && (
-            <section aria-label="Tin nổi bật" className="mb-0">
+            <section aria-label="Tin nổi bật" className="mb-10">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-ink-soft mb-3">
                 Tin nổi bật
               </h2>
@@ -853,25 +853,25 @@ export default function Awareness() {
           {/* ── Lưới bài viết ───────────────────────────────────────────── */}
           <section aria-label="Cảnh báo lừa đảo và tài liệu học tập">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div role="group" aria-label="Chế độ xem" className="flex rounded-lg border border-line overflow-hidden text-sm font-semibold">
+              <div role="group" aria-label="Chế độ xem" className="inline-flex flex-wrap gap-1.5 rounded-xl border border-line bg-surface p-1.5 text-sm font-semibold shadow-[var(--shadow-card)]">
                 <button
                   onClick={setAllView}
                   aria-pressed={viewMode === 'all'}
-                  className={`px-4 py-2 min-h-11 transition-colors duration-200 ${viewMode === 'all' ? 'bg-brand text-white' : 'bg-surface-soft text-ink-soft hover:text-ink hover:bg-surface-soft'}`}
+                  className={`min-h-10 rounded-lg px-4 py-2 transition-colors duration-200 ${viewMode === 'all' ? 'bg-brand text-white shadow-[0_6px_14px_-6px_rgba(47,99,232,0.7)]' : 'text-ink-soft hover:bg-surface-soft hover:text-ink'}`}
                 >
                   Tất cả
                 </button>
                 <button
                   onClick={setNewsView}
                   aria-pressed={viewMode === 'news'}
-                  className={`px-4 py-2 min-h-11 border-x border-line transition-colors duration-200 ${viewMode === 'news' ? 'bg-brand text-white' : 'bg-surface-soft text-ink-soft hover:text-ink hover:bg-surface-soft'}`}
+                  className={`min-h-10 rounded-lg px-4 py-2 transition-colors duration-200 ${viewMode === 'news' ? 'bg-brand text-white shadow-[0_6px_14px_-6px_rgba(47,99,232,0.7)]' : 'text-ink-soft hover:bg-surface-soft hover:text-ink'}`}
                 >
                   Tin mới nhất
                 </button>
                 <button
                   onClick={setLearnView}
                   aria-pressed={viewMode === 'learn'}
-                  className={`px-4 py-2 min-h-11 transition-colors duration-200 ${viewMode === 'learn' ? 'bg-brand text-white' : 'bg-surface-soft text-ink-soft hover:text-ink hover:bg-surface-soft'}`}
+                  className={`min-h-10 rounded-lg px-4 py-2 transition-colors duration-200 ${viewMode === 'learn' ? 'bg-brand text-white shadow-[0_6px_14px_-6px_rgba(47,99,232,0.7)]' : 'text-ink-soft hover:bg-surface-soft hover:text-ink'}`}
                 >
                   Kiến thức
                 </button>

@@ -2,9 +2,9 @@ import asyncio
 import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Any, Dict, Optional, List
 from datetime import datetime, timezone
 import uuid
 
@@ -15,6 +15,7 @@ import local_db
 from news_helpers import get_news, peek_news
 import assistant_helpers
 from qr_guard_helpers import scan_qr_or_url
+import game_helpers
 
 # Tự động khởi tạo SQLite local + dữ liệu mẫu khi chưa dùng Firebase
 local_db.init_local_db()
@@ -126,6 +127,22 @@ class QRScanRequest(BaseModel):
     inputType: Optional[str] = "DIRECT_URL"
 
 
+class GameAttackRequest(BaseModel):
+    channel: str = "sms"
+    sender: str = ""
+    subject: str = ""
+    body: str = ""
+    npc_id: str = "elder"
+
+
+class GameDefenseRequest(BaseModel):
+    npc_id: str = "elder"
+    scenario: Dict[str, Any] = Field(default_factory=dict)
+    action: str = "reject_block"
+    found_flags: List[str] = Field(default_factory=list)
+    custom_reply: str = ""
+
+
 @app.get("/api/hello")
 def read_root():
     return {"message": "Xin chào từ máy chủ Python ZooZone!"}
@@ -159,6 +176,84 @@ async def qr_scan_endpoint(request: QRScanRequest):
             status_code=500,
             content={"error": f"Đã xảy ra lỗi kỹ thuật trong quá trình phân tích URL: {exc}"},
         )
+
+
+@app.get("/api/game/state")
+async def game_state_endpoint():
+    """Lấy trạng thái ván chơi mô phỏng và kho kịch bản CSV."""
+    return {
+        "success": True,
+        "game_state": game_helpers.get_public_game_state(),
+        "high_scams": game_helpers.read_high_scams(),
+    }
+
+
+@app.post("/api/game/reset")
+async def game_reset_endpoint():
+    """Khởi tạo lại ván chơi mới với ví cư dân ngẫu nhiên."""
+    return {
+        "success": True,
+        "game_state": game_helpers.reset_game_state(),
+    }
+
+
+@app.post("/api/game/evaluate")
+async def game_evaluate_endpoint(request: GameAttackRequest):
+    """Chấm điểm lượt tấn công giả lập trong trò chơi Siêu Lừa Ảo."""
+    body = request.body.strip()
+    if not body:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "error": "Vui lòng nhập nội dung tin nhắn!"},
+        )
+    channel = request.channel.lower()
+    subject = request.subject.strip() if channel == "gmail" else ""
+    result = await asyncio.to_thread(
+        game_helpers.evaluate_attack_turn,
+        channel,
+        request.sender.strip(),
+        subject,
+        body,
+        request.npc_id.strip(),
+    )
+    status_code = 400 if (not result.get("success") and not result.get("broke_error")) else 200
+    return JSONResponse(status_code=status_code, content=result)
+
+
+@app.get("/api/game/defense-scenario")
+async def game_defense_scenario_endpoint(npc_id: str = "elder", ai: int = 0):
+    """Lấy một tình huống hộp thư đến cho chế độ Phe Phòng Thủ."""
+    scenario = await asyncio.to_thread(
+        game_helpers.get_defense_scenario,
+        npc_id,
+        ai == 1,
+    )
+    return {"success": True, "scenario": scenario}
+
+
+@app.post("/api/game/evaluate-defense")
+async def game_evaluate_defense_endpoint(request: GameDefenseRequest):
+    """Chấm điểm quyết định Nhận tin / Chặn tin trong chế độ Phe Phòng Thủ."""
+    result = await asyncio.to_thread(
+        game_helpers.evaluate_defense_response,
+        request.npc_id.strip(),
+        request.scenario,
+        request.action.strip(),
+        request.found_flags,
+        request.custom_reply.strip(),
+    )
+    return {"success": True, **result}
+
+
+@app.get("/api/game/download-csv")
+async def game_download_csv_endpoint():
+    """Tải tệp CSV lưu các kịch bản lừa đảo điểm cao."""
+    data = game_helpers.read_csv_bytes()
+    return Response(
+        content=data,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="high_scam_samples.csv"'},
+    )
 
 
 @app.get("/api/news")

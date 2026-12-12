@@ -16,6 +16,7 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/qr-guard': { title: 'Quét mã QR / URL', subtitle: 'Giải mã ảnh QR, dò chuỗi chuyển hướng và lập báo cáo an toàn cho tên miền đích' },
   '/tracker': { title: 'Kho dữ liệu lừa đảo', subtitle: 'Duyệt, tra cứu theo tổ chức và tìm các vụ lừa đảo tương tự đã được ghi nhận' },
   '/awareness': { title: 'Cảnh báo & Kiến thức', subtitle: 'Chiến dịch phishing mới, thủ đoạn phổ biến và cách tự bảo vệ trên mạng' },
+  '/game': { title: 'Siêu Lừa Ảo & Lá Chắn Số', subtitle: 'Trò chơi mô phỏng nhập vai phòng chống lừa đảo trực tuyến' },
 };
 
 export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {

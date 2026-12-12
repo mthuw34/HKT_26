@@ -7,6 +7,7 @@ import ScamTracker from './pages/ScamTracker';
 import Awareness from './pages/Awareness';
 import Assistant from './pages/Assistant';
 import QRGuard from './pages/QRGuard';
+import CartoonGame from './pages/CartoonGame';
 import { SHOW_SCAM_TRACKER } from './lib/features';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/tracker" element={SHOW_SCAM_TRACKER ? <ScamTracker /> : <Navigate to="/" replace />} />
           <Route path="/awareness" element={<Awareness />} />
+          <Route path="/game" element={<CartoonGame />} />
         </Route>
       </Routes>
     </Router>
