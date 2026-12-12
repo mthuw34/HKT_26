@@ -1,7 +1,7 @@
 import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List
 from datetime import datetime, timezone
 import uuid
@@ -10,7 +10,8 @@ from text_helpers import ALPHA, RULE_OVERRIDE, SPAM_THRESHOLD, predict_spam, sms
 from email_helpers import predict_phishing, email_model
 from gemini_helpers import generate_followup_questions, analyze_with_gemini
 import local_db
-from news_helpers import get_news
+from news_helpers import get_news, peek_news
+import assistant_helpers
 
 # Tự động khởi tạo SQLite local + dữ liệu mẫu khi chưa dùng Firebase
 local_db.init_local_db()
@@ -146,6 +147,47 @@ async def list_news(limit: int = 60, category: Optional[str] = None, refresh: bo
     except Exception:
         logging.getLogger(__name__).exception("Failed to load news")
         return {"items": [], "count": 0, "error": "Không thể tải tin tức"}
+
+
+class AssistantTurn(BaseModel):
+    role: str = Field(max_length=20)
+    content: str = Field(max_length=8000)
+
+
+class AssistantRequest(BaseModel):
+    messages: List[AssistantTurn] = Field(max_length=40)
+
+
+@app.post("/api/assistant/chat")
+async def assistant_chat(payload: AssistantRequest, request: Request):
+    """Chatbox tra cứu thông tin lừa đảo (không cần phiên phân tích)."""
+    from fastapi.concurrency import run_in_threadpool
+    from fastapi.responses import JSONResponse
+    import logging
+
+    client_ip = request.client.host if request.client else "unknown"
+    if not assistant_helpers.check_rate_limit(client_ip):
+        return JSONResponse(
+            status_code=429,
+            content={"success": False, "error": "Bạn gửi quá nhanh, vui lòng thử lại sau ít giây."},
+        )
+
+    messages = assistant_helpers.sanitize_messages(payload.messages)
+    if not messages:
+        return {"success": False, "error": "Vui lòng nhập câu hỏi.", "reply": "", "sources": [], "suggestions": []}
+
+    try:
+        news_items = await run_in_threadpool(peek_news)
+        return await run_in_threadpool(assistant_helpers.answer, messages, news_items)
+    except Exception:
+        logging.getLogger(__name__).exception("Lỗi chatbox trợ lý")
+        return {
+            "success": False,
+            "error": "Trợ lý đang gặp sự cố, vui lòng thử lại sau.",
+            "reply": "",
+            "sources": [],
+            "suggestions": [],
+        }
 
 
 @app.get("/api/model-status")

@@ -396,3 +396,15 @@ def get_news(force=False):
         return deepcopy(new_cache)
     finally:
         _refresh_lock.release()
+
+
+def peek_news():
+    """Trả về tin đang có (cache hoặc kho SQLite) mà KHÔNG tải RSS — dùng cho chatbox cần phản hồi nhanh."""
+    with _state_lock:
+        if _cache is not None and _cache.get("items"):
+            return deepcopy(_cache["items"])
+    try:
+        return archive_merge([])
+    except Exception:
+        logger.exception("Không đọc được kho tin cho chatbox")
+        return []

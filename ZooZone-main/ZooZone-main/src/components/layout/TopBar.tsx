@@ -10,6 +10,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { SHOW_SCAM_TRACKER } from '../../lib/features';
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
+  '/assistant': { title: 'Trợ lý AI', subtitle: 'Hỏi đáp, tra cứu thông tin về các hình thức lừa đảo' },
   '/': { title: 'Xin chào!', subtitle: 'Tổng quan tình hình lừa đảo trực tuyến hôm nay' },
   '/check': { title: 'Kiểm tra lừa đảo', subtitle: 'Gửi nội dung email, tin nhắn hoặc cuộc gọi đáng ngờ để phân tích mức độ rủi ro' },
   '/tracker': { title: 'Kho dữ liệu lừa đảo', subtitle: 'Duyệt, tra cứu theo tổ chức và tìm các vụ lừa đảo tương tự đã được ghi nhận' },
@@ -67,7 +68,7 @@ export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
           <BellIcon className="h-5 w-5" />
           <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
         </Link>
-        <Link to="/check" className={iconBtn} aria-label="Hỏi trợ lý AI">
+        <Link to="/assistant" className={iconBtn} aria-label="Hỏi trợ lý AI">
           <ChatBubbleOvalLeftEllipsisIcon className="h-5 w-5" />
         </Link>
         <Link to="/check" className={`${iconBtn} hidden sm:flex`} aria-label="Kiểm tra lừa đảo">

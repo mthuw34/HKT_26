@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import CheckScam from './pages/CheckScam';
 import ScamTracker from './pages/ScamTracker';
 import Awareness from './pages/Awareness';
+import Assistant from './pages/Assistant';
 import { SHOW_SCAM_TRACKER } from './lib/features';
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/check" element={<CheckScam />} />
+          <Route path="/assistant" element={<Assistant />} />
           <Route path="/tracker" element={SHOW_SCAM_TRACKER ? <ScamTracker /> : <Navigate to="/" replace />} />
           <Route path="/awareness" element={<Awareness />} />
         </Route>

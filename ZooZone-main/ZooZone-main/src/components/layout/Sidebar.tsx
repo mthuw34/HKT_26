@@ -1,5 +1,6 @@
 import {
   BellAlertIcon,
+  ChatBubbleLeftRightIcon,
   CircleStackIcon,
   HomeIcon,
   MegaphoneIcon,
@@ -20,6 +21,7 @@ type NavItem = {
 const ALL_NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Trang chủ', icon: HomeIcon },
   { to: '/check', label: 'Kiểm tra lừa đảo', icon: ShieldCheckIcon },
+  { to: '/assistant', label: 'Trợ lý AI', icon: ChatBubbleLeftRightIcon },
   { to: '/tracker', label: 'Kho lừa đảo', icon: CircleStackIcon },
   { to: '/awareness', label: 'Cảnh báo & Kiến thức', icon: BellAlertIcon, badge: 'Mới' },
 ];
