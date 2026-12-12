@@ -280,8 +280,9 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
             alt=""
             aria-hidden="true"
             loading="lazy"
+            referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="absolute inset-0 w-full h-full object-cover opacity-80"
+            className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
           <MediaIcon postType={item.postType} />

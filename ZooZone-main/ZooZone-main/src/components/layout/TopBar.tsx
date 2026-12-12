@@ -7,6 +7,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { SHOW_SCAM_TRACKER } from '../../lib/features';
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/': { title: 'Xin chào!', subtitle: 'Tổng quan tình hình lừa đảo trực tuyến hôm nay' },
@@ -46,6 +47,7 @@ export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
         <p className="truncate text-sm text-white/85">{page.subtitle}</p>
       </div>
 
+      {SHOW_SCAM_TRACKER && (
       <form onSubmit={handleSearch} className="order-last w-full sm:order-none sm:w-72" role="search">
         <label className="flex items-center gap-2 rounded-full bg-white/35 px-4 py-2 text-white ring-1 ring-white/40 backdrop-blur transition focus-within:bg-white/60 focus-within:text-ink">
           <MagnifyingGlassIcon className="h-4 w-4 shrink-0" />
@@ -58,6 +60,7 @@ export default function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
           />
         </label>
       </form>
+      )}
 
       <div className="flex items-center gap-2">
         <Link to="/awareness" className={iconBtn} aria-label="Cảnh báo mới">

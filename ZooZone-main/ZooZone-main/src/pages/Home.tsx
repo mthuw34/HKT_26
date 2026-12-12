@@ -16,6 +16,10 @@ import { useEffect, useMemo, useState, type ComponentType, type ReactNode, type 
 import { Link } from 'react-router-dom';
 import { LogoMark } from '../components/layout/Logo';
 import { apiUrl } from '../lib/api';
+import { SHOW_SCAM_TRACKER } from '../lib/features';
+
+// Khi Kho lừa đảo bị ẩn, các liên kết chuyển sang trang Cảnh báo & Kiến thức.
+const LIST_TARGET = SHOW_SCAM_TRACKER ? '/tracker' : '/awareness';
 
 /* ------------------------------------------------------------------ */
 /* Số liệu minh hoạ cho dashboard (chưa có API thống kê ở backend).    */
@@ -338,7 +342,7 @@ export default function Home() {
             title="Tổng quan"
             subtitle="Các hình thức lừa đảo phổ biến nhất"
             action={
-              <Link to="/tracker" className="text-xs font-semibold text-brand hover:underline">
+              <Link to={LIST_TARGET} className="text-xs font-semibold text-brand hover:underline">
                 Xem tất cả
               </Link>
             }
@@ -346,7 +350,7 @@ export default function Home() {
           <ul className="divide-y divide-line">
             {SCAM_TYPES.map(({ name, desc, count, icon: Icon, tone }) => (
               <li key={name}>
-                <Link to="/tracker" className="group flex items-center gap-3 py-3">
+                <Link to={LIST_TARGET} className="group flex items-center gap-3 py-3">
                   <span
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${tone} text-white shadow-sm`}
                   >
@@ -364,10 +368,10 @@ export default function Home() {
             ))}
           </ul>
           <Link
-            to="/tracker"
+            to={LIST_TARGET}
             className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand py-3 text-sm font-semibold text-white shadow-[var(--shadow-float)] transition hover:bg-brand-dark"
           >
-            Tra cứu kho lừa đảo
+            {SHOW_SCAM_TRACKER ? 'Tra cứu kho lừa đảo' : 'Xem cảnh báo & kiến thức'}
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </section>

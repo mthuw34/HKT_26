@@ -11,7 +11,7 @@
 ## Chạy nhanh ở local
 1. **Frontend:**
    ```bash
-   cd AntiFish-main/AntiFish-main
+   cd ZooZone-main/ZooZone-main
    npm install
    npm run dev
    ```
@@ -19,9 +19,9 @@
 
 2. **Backend:**
    ```bash
-   cd AntiFish-main/AntiFish-main/backend
+   cd ZooZone-main/ZooZone-main/backend
    python -m venv venv
    venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn main:app --host 127.0.0.1 --port 8001
+   python -m pip install -r requirements.txt
+   python -m uvicorn main:app --host 127.0.0.1 --port 8001
    ```

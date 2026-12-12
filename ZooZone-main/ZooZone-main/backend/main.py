@@ -10,6 +10,7 @@ from text_helpers import ALPHA, RULE_OVERRIDE, SPAM_THRESHOLD, predict_spam, sms
 from email_helpers import predict_phishing, email_model
 from gemini_helpers import generate_followup_questions, analyze_with_gemini
 import local_db
+from news_helpers import get_news
 
 # Tự động khởi tạo SQLite local + dữ liệu mẫu khi chưa dùng Firebase
 local_db.init_local_db()
@@ -128,6 +129,23 @@ def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "version": "1.0.0",
     }
+
+
+@app.get("/api/news")
+async def list_news(limit: int = 60, category: Optional[str] = None, refresh: bool = False):
+    from fastapi.concurrency import run_in_threadpool
+    import logging
+
+    try:
+        data = await run_in_threadpool(get_news, force=refresh)
+        items = data["items"]
+        if category is not None:
+            items = [item for item in items if item["category"] == category]
+        items = items[:max(1, min(limit, 200))]
+        return {**data, "items": items, "count": len(items)}
+    except Exception:
+        logging.getLogger(__name__).exception("Failed to load news")
+        return {"items": [], "count": 0, "error": "Không thể tải tin tức"}
 
 
 @app.get("/api/model-status")

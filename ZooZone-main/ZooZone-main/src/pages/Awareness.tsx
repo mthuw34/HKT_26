@@ -4,161 +4,163 @@ import PostCard, {
   type PostType,
   type RiskLevel,
 } from '../components/PostCard';
+import { useLiveNews } from '../lib/useLiveNews';
 
 // ---------------------------------------------------------------------------
-// Dữ liệu tin tức cảnh báo
+// Tin tức dự phòng: chỉ hiển thị khi chưa kết nối được API /api/news
+// (tin trực tiếp được backend lấy từ RSS các báo chính thống và tự cập nhật)
 // ---------------------------------------------------------------------------
 
 const NEWS_ITEMS: PostCardData[] = [
   {
     id: '1',
     postType: 'news',
-    title: 'Cơ quan an ninh Đức cảnh báo chiến dịch lừa đảo Signal nhắm vào chính trị gia, quân đội và nhà báo',
+    title: 'Mạo danh công đoàn, tung deepfake lừa công nhân nhận hỗ trợ Tết',
     summary:
-      'Cơ quan BSI và BfV của Đức cảnh báo các chiến dịch tấn công giả danh bộ phận hỗ trợ Signal để đánh cắp mã PIN hoặc lừa nạn nhân liên kết thiết bị của kẻ tấn công thông qua mã QR. Khi thành công, kẻ xấu có thể đọc toàn bộ tin nhắn và danh bạ của nạn nhân.',
-    source: 'The Hacker News',
-    url: 'https://thehackernews.com/2026/02/german-agencies-warn-of-signal-phishing.html',
-    date: '2026-02-07T00:00:00Z',
-    category: 'Mã QR (Quishing)',
+      'Công an Hà Nội cảnh báo các đối tượng giả mạo công đoàn, rao vé tàu xe và trợ cấp về quê miễn phí dịp Tết, thậm chí dùng video deepfake để tạo lòng tin rồi chiếm đoạt tiền của người lao động.',
+    source: 'VTV',
+    url: 'https://vtv.vn/mao-danh-cong-doan-tung-deepfake-lua-cong-nhan-nhan-ho-tro-tet-100261208050613605.htm',
+    date: '2026-12-08T08:56:00+07:00',
+    category: 'Deepfake & AI',
     risk: 'High',
     isFeatured: true,
-    imageUrl: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZLxiSHzgB4jnGhqSTb5U-LmLyQn1DAEdjL73NAKb8oapBTIPlINZbiOL3pHZNBlOHYI9yuZgxV8aRvGefuo5OzaP8TVtvoHYznKe-5Lr493T9s7hOHGCqNqXhgm-4r_biXNbYjuaRGDTcfNNwqoZNVBkKwfdAud8ropOXgONMa7xizOHOWM0DCpDQaFZ9/s1700-e365/signal.jpg',
-    tags: ['signal', 'qr-code', 'chiếm-tài-khoản', 'liên-kết-thiết-bị'],
+    imageUrl: 'https://cdn-images.vtv.vn/fb_thumb_bn/66349b6076cb4dee98746cf1/2026/12/07/screenshot-2026-12-08-050426-87986509328057662654660-37774679227989586029741.png',
+    tags: ['deepfake', 'mạo-danh', 'tết', 'người-lao-động'],
   },
   {
     id: '2',
     postType: 'news',
-    title: 'Microsoft: Tin tặc khai thác cấu hình định tuyến email phức tạp để giả mạo tên miền nội bộ',
+    title: 'Cảnh báo bẫy tiền thưởng, nhận hoa hồng từ ngân hàng',
     summary:
-      'Microsoft ghi nhận kẻ tấn công lợi dụng các kịch bản định tuyến thư và cấu hình chống giả mạo lỏng lẻo để mạo danh tổ chức, gửi email trông giống thư nội bộ nhằm vượt qua bộ lọc bảo mật và đánh cắp thông tin đăng nhập.',
-    source: 'Microsoft Security Blog',
-    url: 'https://www.microsoft.com/en-us/security/blog/2026/01/06/phishing-actors-exploit-complex-routing-and-misconfigurations-to-spoof-domains/',
-    date: '2026-01-06T00:00:00Z',
-    category: 'Email',
+      'Ngoài tin nhắn giả danh ngân hàng báo trúng thưởng, hoàn tiền hay đổi điểm, kẻ gian còn chèn tin nhắn giả vào ngay luồng SMS thật của ngân hàng để người nhận mất cảnh giác.',
+    source: 'Thanh Niên',
+    url: 'https://thanhnien.vn/canh-bao-bay-tien-thuong-nhan-hoa-hong-tu-ngan-hang-185261125200239062.htm',
+    date: '2026-11-26T06:00:00+07:00',
+    category: 'Tin nhắn SMS',
     risk: 'High',
     isFeatured: false,
-    imageUrl: 'https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/01/Featured-image-phishing-1.jpg',
-    tags: ['giả-mạo-tên-miền', 'định-tuyến-email', 'microsoft-365', 'đánh-cắp-mật-khẩu'],
+    imageUrl: 'https://images2.thanhnien.vn/zoom/1200_630/528068263637045248/2026/11/25/h-giac-voi-nhung-cuoc-goi-tin-nhan-tri-an-trung-thuong-hoan-tien-cuoi-namanh-quang-thuan-tao-bang-ai-17956114962281969232618-0-50-576-972-crop-17956115099991746329717.jpg',
+    tags: ['giả-mạo-ngân-hàng', 'sms-brandname', 'điểm-thưởng'],
   },
   {
     id: '3',
     postType: 'news',
-    title: 'FBI cảnh báo nhóm tin tặc Kimsuky dùng mã QR trong chiến dịch lừa đảo nhắm vào tổ chức',
+    title: 'Bố mẹ muốn chuyển 700 triệu đồng cho kẻ lạ, đuổi con vì sợ lộ "chuyên án"',
     summary:
-      'FBI cảnh báo nhóm Kimsuky gửi email lừa đảo có chủ đích kèm mã QR độc hại dẫn nạn nhân tới trang web giả mạo. Cách này giúp qua mặt nhiều lớp lọc đường link truyền thống để đánh cắp tài khoản.',
-    source: 'BleepingComputer',
-    url: 'https://www.bleepingcomputer.com/news/security/fbi-warns-about-kimsuky-hackers-using-qr-codes-to-phish-us-orgs/',
-    date: '2026-01-08T22:57:00Z',
-    category: 'Mã QR (Quishing)',
+      'Một cặp vợ chồng ở Hà Tĩnh bị kẻ giả danh công an đe doạ qua điện thoại và suýt chuyển 700 triệu đồng tiền tiết kiệm. Đối tượng dặn giữ bí mật "chuyên án" nên người bố còn đuổi con gái khi bị khuyên can.',
+    source: 'Dân trí',
+    url: 'https://dantri.com.vn/phap-luat/bo-me-muon-chuyen-700-trieu-dong-cho-ke-la-duoi-con-vi-so-lo-chuyen-an-20261125093842075.htm',
+    date: '2026-11-25T09:59:31+07:00',
+    category: 'Cuộc gọi mạo danh',
     risk: 'High',
     isFeatured: false,
-    imageUrl: 'https://www.bleepstatic.com/content/hl-images/2026/01/08/nk-qr-code-phishing.jpg',
-    tags: ['kimsuky', 'qr-code', 'spearphishing', 'đánh-cắp-tài-khoản'],
+    imageUrl: 'https://cdnphoto.dantri.com.vn/wj5Rq-DpERHkq4sDH2EVMY5J7_k=/zoom/1200_630/2026/11/25/dao2-cropped-1795574038341.jpg',
+    tags: ['giả-danh-công-an', 'người-cao-tuổi', 'chuyển-tiền'],
   },
   {
     id: '4',
     postType: 'news',
-    title: 'Microsoft thu giữ hàng trăm trang web thuộc dịch vụ lừa đảo thuê bao Raccoon0365',
+    title: 'Cảnh báo chiêu nhắn tin lừa đảo nhưng chèn vào luồng tin nhắn của ngân hàng',
     summary:
-      'Microsoft đã xin lệnh tòa án thu giữ hạ tầng của Raccoon0365 — dịch vụ bán bộ công cụ tạo trang đăng nhập Microsoft giả mạo quy mô lớn, giúp hạ thấp rào cản cho các chiến dịch đánh cắp tài khoản doanh nghiệp.',
-    source: 'Reuters',
-    url: 'https://www.reuters.com/sustainability/boards-policy-regulation/microsoft-seizes-340-websites-linked-growing-phishing-subscription-service-2025-09-16/',
-    date: '2025-09-16T00:00:00Z',
-    category: 'Email',
+      'Tin nhắn mời hưởng hoa hồng, đổi điểm thưởng kèm đường link không mới, nhưng nay kẻ gian dùng công nghệ để tin giả hiện chung luồng với tin nhắn chính thức của ngân hàng. Ngân hàng không gửi SMS có đường link cho khách hàng.',
+    source: 'Tuổi Trẻ',
+    url: 'https://tuoitre.vn/canh-bao-chieu-nhan-tin-lua-dao-nhung-chen-vao-luong-tin-nhan-cua-ngan-hang-100261122121836949.htm',
+    date: '2026-11-22T20:17:00+07:00',
+    category: 'Tin nhắn SMS',
     risk: 'High',
     isFeatured: false,
-    imageUrl: 'https://www.reuters.com/resizer/v2/L4R7QGKFVFKTFN2OWWZJDVCXH4.jpg?auth=c0b01820180b0f5f0d24c61efa9d00f580d41d558ee087ef0056f42632565f11&height=1005&width=1920&quality=80&smart=true',
-    tags: ['phishing-as-a-service', 'microsoft-login', 'đánh-cắp-mật-khẩu', 'triệt-phá'],
+    imageUrl: 'https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/11/22/1795324188532191102112990775327738560378301743084117b80a55f05931ab058f471373de0853d-17953244034211579541449-0-0-631-1206-crop-17953245383601162259788.jpg',
+    tags: ['sms-giả-mạo', 'đường-link-lạ', 'ngân-hàng'],
   },
   {
     id: '5',
     postType: 'news',
-    title: 'Google khởi kiện nhằm đánh sập nền tảng lừa đảo tin nhắn SMS "Lighthouse" giả mạo giao hàng và thu phí',
+    title: 'Bẫy lừa đảo từ mua hàng qua mạng',
     summary:
-      'Google đệ đơn kiện nền tảng Lighthouse đứng sau hàng loạt tin nhắn smishing giả mạo bưu điện và trạm thu phí không dừng, điều hướng nạn nhân tới trang thanh toán giả để đánh cắp thông tin thẻ ngân hàng.',
-    source: 'BleepingComputer',
-    url: 'https://www.bleepingcomputer.com/news/security/google-sues-to-dismantle-chinese-phishing-platform-behind-us-toll-scams/',
-    date: '2025-11-12T20:59:00Z',
-    category: 'Tin nhắn SMS',
-    risk: 'High',
+      'Đầu tháng 10/2026, cơ quan chức năng liên tục cảnh báo các thủ đoạn lừa đảo khi mua hàng trực tuyến. Chỉ sau vài thao tác theo hướng dẫn của kẻ gian, nhiều người có thể mất sạch tiền trong tài khoản.',
+    source: 'Thanh Niên',
+    url: 'https://thanhnien.vn/bay-lua-dao-tu-mua-hang-qua-mang-185261016203813573.htm',
+    date: '2026-10-17T06:00:00+07:00',
+    category: 'Mua bán online',
+    risk: 'Medium',
     isFeatured: false,
-    imageUrl: 'https://www.bleepstatic.com/content/hl-images/2022/08/23/phishing-hook.jpg',
-    tags: ['smishing', 'lighthouse', 'thẻ-thanh-toán', 'bộ-công-cụ-lừa-đảo'],
+    imageUrl: 'https://images2.thanhnien.vn/zoom/1200_630/528068263637045248/2026/10/16/1-online-1792157664702963002165-5-0-645-1024-crop-179215770840024019362.jpg',
+    tags: ['mua-hàng-online', 'giao-hàng', 'chiếm-đoạt-tài-khoản'],
   },
   {
     id: '6',
     postType: 'news',
-    title: 'Tính năng "Direct Send" của Microsoft 365 bị lợi dụng để gửi email lừa đảo như người nội bộ',
+    title: 'Cảnh giác thủ đoạn giả danh Công an hướng dẫn thủ tục hành chính',
     summary:
-      'Nhiều chiến dịch lợi dụng tính năng Direct Send để gửi email giả dạng nhân sự nội bộ mà không cần xác thực, từ đó lừa người nhận đăng nhập vào trang giả mạo để chiếm đoạt tài khoản.',
-    source: 'BleepingComputer',
-    url: 'https://www.bleepingcomputer.com/news/security/microsoft-365-direct-send-abused-to-send-phishing-as-internal-users/',
-    date: '2025-06-26T13:00:00Z',
-    category: 'Email',
+      'Công an xã Cẩm Trung (Hà Tĩnh) kịp thời ngăn một người dân mắc bẫy cuộc gọi giả danh cán bộ công an "hướng dẫn" làm thủ tục hành chính, vốn là cái cớ để dụ cài ứng dụng lạ và chiếm đoạt tiền.',
+    source: 'VTV',
+    url: 'https://vtv.vn/canh-giac-thu-doan-gia-danh-cong-an-huong-dan-thu-tuc-hanh-chinh-100260930143109936.htm',
+    date: '2026-09-30T15:14:00+07:00',
+    category: 'Cuộc gọi mạo danh',
     risk: 'High',
     isFeatured: false,
-    imageUrl: 'https://www.bleepstatic.com/content/hl-images/2023/10/06/Microsoft_365.jpg',
-    tags: ['direct-send', 'microsoft-365', 'giả-mạo', 'đánh-cắp-tài-khoản'],
+    imageUrl: 'https://cdn-images.vtv.vn/fb_thumb_bn/66349b6076cb4dee98746cf1/2026/09/30/articles-20260929105758-a4f6cd32-59ee-474a-bd73-02b6c3e3ec26-edited-image-07621136698931321021418-90652969071600091577560.png',
+    tags: ['giả-danh-công-an', 'thủ-tục-hành-chính', 'cuộc-gọi'],
   },
   {
     id: '7',
     postType: 'news',
-    title: 'Kẻ tấn công lạm dụng dịch vụ bọc đường link (link-wrapping) để đánh cắp tài khoản Microsoft 365',
+    title: 'Hàng loạt chiêu trò lừa đảo trực tuyến mới',
     summary:
-      'Các nhà nghiên cứu phát hiện kẻ xấu dùng dịch vụ bọc URL hợp pháp để che giấu liên kết độc hại dẫn tới trang thu thập mật khẩu, khiến người dùng và một số bộ lọc khó nhận ra đường dẫn giả.',
-    source: 'BleepingComputer',
-    url: 'https://www.bleepingcomputer.com/news/security/attackers-exploit-link-wrapping-services-to-steal-microsoft-365-logins/',
-    date: '2025-08-02T14:24:00Z',
-    category: 'Email',
-    risk: 'Medium',
+      'Tội phạm mạng dùng AI tạo hình ảnh giả người quen để mượn tiền, gửi tin nhắn "phạt nguội" giả, giả danh cơ quan bảo hiểm… Người dân cần thận trọng cả với cuộc gọi, tin nhắn, không chỉ đường link lạ.',
+    source: 'Thanh Niên',
+    url: 'https://thanhnien.vn/hang-loat-chieu-tro-lua-dao-truc-tuyen-moi-185260915184444746.htm',
+    date: '2026-09-16T06:00:00+07:00',
+    category: 'Deepfake & AI',
+    risk: 'High',
     isFeatured: false,
-    imageUrl: 'https://www.bleepstatic.com/content/hl-images/2023/09/06/Microsoft_365Phishing.png',
-    tags: ['link-wrapping', 'microsoft-365', 'che-giấu-url'],
+    imageUrl: 'https://images2.thanhnien.vn/zoom/1200_630/528068263637045248/2026/9/15/a1-1789472503574322201826-76-0-933-1371-crop-1789472524071986489887.jpg',
+    tags: ['ai', 'phạt-nguội', 'giả-danh-bảo-hiểm'],
   },
   {
     id: '8',
     postType: 'news',
-    title: 'Chiến dịch PoisonSeed tìm cách hạ cấp bảo mật FIDO2 bằng luồng đăng nhập đa thiết bị',
+    title: 'Nâng cao cảnh giác trước 25 kịch bản lừa đảo trên không gian mạng năm 2026',
     summary:
-      'Chiến dịch PoisonSeed tìm cách qua mặt xác thực chống phishing FIDO2 bằng cách lạm dụng đăng nhập chéo thiết bị WebAuthn, lừa nạn nhân phê duyệt yêu cầu đăng nhập do kẻ tấn công khởi tạo.',
-    source: 'BleepingComputer',
-    url: 'https://www.bleepingcomputer.com/news/security/threat-actors-try-to-downgrade-fido2-mfa-auth-in-poisonseed-phishing-attack/',
-    date: '2025-07-19T17:41:00Z',
-    category: 'Mã QR (Quishing)',
-    risk: 'High',
+      'Công an tổng hợp 25 kịch bản lừa đảo phổ biến: từ giả danh công an, ngân hàng đến dùng AI, deepfake và mã QR độc hại, kèm khuyến cáo để người dân nhận diện.',
+    source: 'VTV',
+    url: 'https://vtv.vn/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-100260908163954854.htm',
+    date: '2026-09-08T20:01:00+07:00',
+    category: 'Tổng hợp thủ đoạn',
+    risk: 'Medium',
     isFeatured: false,
-    imageUrl: 'https://www.bleepstatic.com/content/hl-images/2024/05/07/hacker-card.jpg',
-    tags: ['fido2', 'webauthn', 'vượt-mfa', 'qr-code'],
+    imageUrl: 'https://cdn-images.vtv.vn/fb_thumb_bn/66349b6076cb4dee98746cf1/2026/09/08/lua--ao-qua-mang-96942771471324177554736-04424054277352163626544.png',
+    tags: ['kịch-bản-lừa-đảo', 'mã-qr', 'deepfake'],
   },
   {
     id: '9',
     postType: 'news',
-    title: 'Microsoft: Nhóm Storm-2372 thực hiện chiến dịch lừa đảo mã thiết bị (device code) kéo dài',
+    title: 'Công an Quảng Ninh cảnh báo lừa đảo bằng tin nhắn điểm thưởng',
     summary:
-      'Nhóm Storm-2372 sử dụng mồi nhử giả dạng ứng dụng nhắn tin để lừa nạn nhân nhập mã xác thực thiết bị và cấp quyền truy cập token mà không cần biết mật khẩu trực tiếp.',
-    source: 'Microsoft Security Blog',
-    url: 'https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/',
-    date: '2025-02-13T00:00:00Z',
-    category: 'Tấn công có chủ đích',
-    risk: 'High',
+      'Kẻ gian mạo danh ngân hàng gửi SMS báo điểm thưởng sắp hết hạn, dụ người dân bấm vào đường link giả để đánh cắp thông tin đăng nhập và chiếm đoạt tiền trong tài khoản.',
+    source: 'Dân trí',
+    url: 'https://dantri.com.vn/phap-luat/cong-an-quang-ninh-canh-bao-lua-dao-bang-tin-nhan-diem-thuong-20260827214657290.htm',
+    date: '2026-08-27T22:00:59+07:00',
+    category: 'Tin nhắn SMS',
+    risk: 'Medium',
     isFeatured: false,
-    imageUrl: 'https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2025/02/Storm-2372.png',
-    tags: ['device-code', 'oauth-token', 'chiếm-tài-khoản', 'storm-2372'],
+    imageUrl: 'https://cdnphoto.dantri.com.vn/zYDIzRegH77OhuOEKUpEpPMWqRE=/zoom/1200_630/2026/08/27/tin-nhan-lua-dao-edited-cropped-1787842555583.jpg',
+    tags: ['điểm-thưởng', 'website-giả', 'ngân-hàng'],
   },
   {
     id: '10',
     postType: 'news',
-    title: 'Công ty Orion thiệt hại khoảng 60 triệu USD vì lừa đảo giả mạo email doanh nghiệp (BEC)',
+    title: 'Thủ đoạn lừa đảo giả mạo tuyển người mẫu, diễn viên... trên mạng xã hội',
     summary:
-      'Một nhân viên của Orion đã bị lừa thực hiện nhiều lệnh chuyển khoản quốc tế cho tội phạm trong kịch bản giả mạo email lãnh đạo và đối tác — cho thấy BEC gây thiệt hại cực lớn ngay cả khi không dùng mã độc.',
-    source: 'The Record',
-    url: 'https://therecord.media/orion-carbon-black-bec-scam-millions',
-    date: '2024-08-13T00:00:00Z',
-    category: 'Giả mạo doanh nghiệp (BEC)',
-    risk: 'High',
+      'Lợi dụng kỳ nghỉ hè và sức hút của World Cup 2026, các đối tượng dựng chương trình tuyển dụng giả, từng bước dẫn dụ học sinh, sinh viên đóng phí xác minh, đặt cọc rồi chiếm đoạt.',
+    source: 'Dân trí',
+    url: 'https://dantri.com.vn/cong-nghe/thu-doan-lua-dao-gia-mao-tuyen-nguoi-mau-dien-vien-tren-mang-xa-hoi-20260608122849281.htm',
+    date: '2026-06-08T14:07:00+07:00',
+    category: 'Việc làm online',
+    risk: 'Medium',
     isFeatured: false,
-    imageUrl: 'https://cms.therecord.media/uploads/Orion_plant_e224f86420.jpg',
-    tags: ['chuyển-khoản', 'giả-mạo-hóa-đơn', 'mạo-danh', 'thiệt-hại-tài-chính'],
+    imageUrl: 'https://cdnphoto.dantri.com.vn/C21Iga0C5ZZ3YHfSWM-nxQV80I4=/zoom/1200_630/2026/06/08/image19-cropped-1780896303407.jpg',
+    tags: ['tuyển-dụng-giả', 'học-sinh-sinh-viên', 'đặt-cọc'],
   },
 ];
 
@@ -253,7 +255,6 @@ const RESOURCE_POSTS: PostCardData[] = [
   },
 ];
 
-const ALL_POSTS: PostCardData[] = [...NEWS_ITEMS, ...RESOURCE_POSTS];
 
 const ALL_CONTENT_TYPES: { type: PostType; label: string }[] = [
   { type: 'news', label: 'Tin tức' },
@@ -267,9 +268,15 @@ const LEARN_TYPES = ALL_CONTENT_TYPES
   .map((c) => c.type)
   .filter((t): t is PostType => t !== 'news');
 
-const ALL_CATEGORIES = Array.from(
-  new Set(NEWS_ITEMS.map((i) => i.category).filter(Boolean))
-) as string[];
+/** Số tin hiển thị thêm mỗi lần bấm "Xem thêm". */
+const PAGE_SIZE = 12;
+
+function formatClock(iso: string | null): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+}
 
 const ALL_RISKS: RiskLevel[] = ['High', 'Medium', 'Low'];
 
@@ -338,6 +345,20 @@ export default function Awareness() {
   const [guidanceOpen, setGuidanceOpen] = useState(true);
   const [alreadyClickedOpen, setAlreadyClickedOpen] = useState(false);
 
+  // Tin trực tiếp từ backend; nếu chưa có thì dùng danh sách dự phòng
+  const liveNews = useLiveNews();
+  const hasLiveItems = liveNews.items !== null && liveNews.items.length > 0;
+  // Có tin từ lần trước nhưng lần làm mới gần nhất bị lỗi → không gọi là "trực tiếp"
+  const isStale = hasLiveItems && liveNews.error !== null;
+  const isLive = hasLiveItems && !isStale;
+  const newsItems = hasLiveItems ? liveNews.items! : NEWS_ITEMS;
+  const allPosts = useMemo(() => [...newsItems, ...RESOURCE_POSTS], [newsItems]);
+  const allCategories = useMemo(
+    () => Array.from(new Set(newsItems.map((i) => i.category).filter(Boolean))) as string[],
+    [newsItems],
+  );
+  const okSources = Array.from(new Set(liveNews.sources.filter((s) => s.ok && s.count > 0).map((s) => s.name)));
+
   const viewMode: 'all' | 'news' | 'learn' =
     contentTypeFilters.size === 0
       ? 'all'
@@ -348,7 +369,7 @@ export default function Awareness() {
           : 'all';
 
   const filteredItems = useMemo(() => {
-    let items = ALL_POSTS.filter((item) => {
+    let items = allPosts.filter((item) => {
       if (contentTypeFilters.size > 0 && !contentTypeFilters.has(item.postType)) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -375,13 +396,18 @@ export default function Awareness() {
       );
     } else if (sortBy === 'shortest-read') {
       items = [...items].sort((a, b) => (a.estReadMins ?? 999) - (b.estReadMins ?? 999));
-    } else if (sortBy === 'newest' && viewMode === 'all') {
-      items = [...items].sort(
-        (a, b) => (a.postType === 'news' ? 0 : 1) - (b.postType === 'news' ? 0 : 1)
-      );
+    } else if (sortBy === 'newest') {
+      // Tin tức xếp trước, mới nhất lên đầu; tài liệu giữ nguyên thứ tự
+      items = [...items].sort((a, b) => {
+        const ta = a.postType === 'news' ? 0 : 1;
+        const tb = b.postType === 'news' ? 0 : 1;
+        if (ta !== tb) return ta - tb;
+        if (ta === 0) return (b.date ?? '').localeCompare(a.date ?? '');
+        return 0;
+      });
     }
     return items;
-  }, [search, riskFilters, categoryFilters, contentTypeFilters, timeRange, sortBy, viewMode]);
+  }, [allPosts, search, riskFilters, categoryFilters, contentTypeFilters, timeRange, sortBy]);
 
   const toggleContentType = (t: PostType) =>
     setContentTypeFilters((prev) => {
@@ -452,10 +478,17 @@ export default function Awareness() {
   const topStoryIds = new Set(
     [leadStory?.id, ...headlineStories.map((h) => h.id)].filter(Boolean) as string[]
   );
-  const gridItems =
+  const allGridItems =
     viewMode === 'learn'
       ? filteredItems
       : filteredItems.filter((i) => !topStoryIds.has(i.id));
+
+  // Phân trang "Xem thêm": tự về trang đầu khi bộ lọc thay đổi
+  const filterKey = [search, [...riskFilters], [...categoryFilters], [...contentTypeFilters], timeRange, sortBy].join('|');
+  const [paging, setPaging] = useState({ key: filterKey, count: PAGE_SIZE });
+  const visibleCount = paging.key === filterKey ? paging.count : PAGE_SIZE;
+  const gridItems = allGridItems.slice(0, visibleCount);
+  const showMore = () => setPaging({ key: filterKey, count: visibleCount + PAGE_SIZE });
 
   return (
     <div>
@@ -586,11 +619,11 @@ export default function Awareness() {
             )}
 
             {/* Category */}
-            {ALL_CATEGORIES.length > 0 && (
+            {allCategories.length > 0 && (
               <fieldset>
                 <legend className="text-sm font-semibold text-ink-soft mb-2">Danh mục</legend>
                 <div className="space-y-1">
-                  {ALL_CATEGORIES.map((cat) => (
+                  {allCategories.map((cat) => (
                     <label key={cat} className="flex items-center gap-2.5 cursor-pointer min-h-11">
                       <input
                         type="checkbox"
@@ -756,6 +789,46 @@ export default function Awareness() {
             )}
           </section>
 
+          {/* ── Trạng thái nguồn tin trực tiếp ─────────────────────────── */}
+          {viewMode !== 'learn' && (
+            <div className="card flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm" aria-live="polite">
+              <span className="flex items-center gap-2 font-semibold text-ink">
+                <span className={`relative flex h-2.5 w-2.5 ${isLive ? '' : 'opacity-60'}`}>
+                  {isLive && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
+                  <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+                </span>
+                {isLive
+                  ? 'Tin trực tiếp'
+                  : isStale
+                    ? 'Mất kết nối máy chủ tin'
+                    : liveNews.loading
+                      ? 'Đang tải tin mới…'
+                      : 'Đang hiển thị tin lưu sẵn'}
+              </span>
+              {hasLiveItems ? (
+                <span className="text-ink-soft">
+                  {isStale ? 'Đang hiển thị ' : ''}
+                  {newsItems.length} tin từ {okSources.length > 0 ? okSources.join(', ') : 'các báo chính thống'}
+                  {liveNews.updatedAt && <> · {isStale ? 'lần cập nhật cuối' : 'cập nhật lúc'} {formatClock(liveNews.updatedAt)}</>}
+                </span>
+              ) : (
+                !liveNews.loading && liveNews.error && <span className="text-muted">{liveNews.error}</span>
+              )}
+              <button
+                type="button"
+                onClick={liveNews.refresh}
+                disabled={liveNews.loading}
+                className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:bg-surface-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={liveNews.loading ? 'animate-spin' : ''} aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                {liveNews.loading ? 'Đang cập nhật' : 'Làm mới'}
+              </button>
+            </div>
+          )}
+
           {/* ── Top stories ─────────────────────────────────────────────── */}
           {viewMode !== 'learn' && leadStory && (
             <section aria-label="Tin nổi bật" className="mb-0">
@@ -805,12 +878,12 @@ export default function Awareness() {
               </div>
               {hasActiveFilters && (
                 <span className="text-sm text-ink-soft">
-                  Hiển thị {gridItems.length} /{' '}
+                  Tìm thấy {filteredItems.length} /{' '}
                   {viewMode === 'news'
-                    ? NEWS_ITEMS.length
+                    ? newsItems.length
                     : viewMode === 'learn'
                       ? RESOURCE_POSTS.length
-                      : ALL_POSTS.length}{' '}
+                      : allPosts.length}{' '}
                   bài viết
                 </span>
               )}
@@ -831,6 +904,18 @@ export default function Awareness() {
                 {gridItems.map((item) => (
                   <PostCard key={item.id} item={item} />
                 ))}
+              </div>
+            )}
+
+            {allGridItems.length > gridItems.length && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={showMore}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-float)] transition hover:bg-brand-dark"
+                >
+                  Xem thêm ({allGridItems.length - gridItems.length} bài)
+                </button>
               </div>
             )}
           </section>

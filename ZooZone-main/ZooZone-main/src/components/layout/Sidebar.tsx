@@ -7,6 +7,7 @@ import {
 } from '@heroicons/react/24/outline';
 import type { ComponentType, SVGProps } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { SHOW_SCAM_TRACKER } from '../../lib/features';
 import { LogoMark } from './Logo';
 
 type NavItem = {
@@ -16,12 +17,14 @@ type NavItem = {
   badge?: string;
 };
 
-const NAV_ITEMS: NavItem[] = [
+const ALL_NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Trang chủ', icon: HomeIcon },
   { to: '/check', label: 'Kiểm tra lừa đảo', icon: ShieldCheckIcon },
   { to: '/tracker', label: 'Kho lừa đảo', icon: CircleStackIcon },
   { to: '/awareness', label: 'Cảnh báo & Kiến thức', icon: BellAlertIcon, badge: 'Mới' },
 ];
+
+const NAV_ITEMS = ALL_NAV_ITEMS.filter((item) => SHOW_SCAM_TRACKER || item.to !== '/tracker');
 
 export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (

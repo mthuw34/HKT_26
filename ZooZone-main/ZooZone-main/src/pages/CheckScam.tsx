@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { apiUrl } from "../lib/api";
+import { SHOW_SCAM_TRACKER } from "../lib/features";
 
 interface FollowupData {
   has_followup: boolean;
@@ -757,7 +758,9 @@ export default function CheckScam() {
                     </div>
                   )}
 
-                  <p className="text-ink-soft text-sm mt-3">Bạn có thể vào mục Kho lừa đảo để xem bản ghi vừa gửi.</p>
+                  {SHOW_SCAM_TRACKER && (
+                    <p className="text-ink-soft text-sm mt-3">Bạn có thể vào mục Kho lừa đảo để xem bản ghi vừa gửi.</p>
+                  )}
                 </div>
               ) : (
                 <>

@@ -1,10 +1,11 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import CheckScam from './pages/CheckScam';
 import ScamTracker from './pages/ScamTracker';
 import Awareness from './pages/Awareness';
+import { SHOW_SCAM_TRACKER } from './lib/features';
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/check" element={<CheckScam />} />
-          <Route path="/tracker" element={<ScamTracker />} />
+          <Route path="/tracker" element={SHOW_SCAM_TRACKER ? <ScamTracker /> : <Navigate to="/" replace />} />
           <Route path="/awareness" element={<Awareness />} />
         </Route>
       </Routes>
