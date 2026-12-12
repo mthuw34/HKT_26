@@ -13,6 +13,7 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/assistant': { title: 'Trợ lý AI', subtitle: 'Hỏi đáp, tra cứu thông tin về các hình thức lừa đảo' },
   '/': { title: 'Xin chào!', subtitle: 'Tổng quan tình hình lừa đảo trực tuyến hôm nay' },
   '/check': { title: 'Kiểm tra lừa đảo', subtitle: 'Gửi nội dung email, tin nhắn hoặc cuộc gọi đáng ngờ để phân tích mức độ rủi ro' },
+  '/qr-guard': { title: 'Quét mã QR / URL', subtitle: 'Giải mã ảnh QR, dò chuỗi chuyển hướng và lập báo cáo an toàn cho tên miền đích' },
   '/tracker': { title: 'Kho dữ liệu lừa đảo', subtitle: 'Duyệt, tra cứu theo tổ chức và tìm các vụ lừa đảo tương tự đã được ghi nhận' },
   '/awareness': { title: 'Cảnh báo & Kiến thức', subtitle: 'Chiến dịch phishing mới, thủ đoạn phổ biến và cách tự bảo vệ trên mạng' },
 };

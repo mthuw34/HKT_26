@@ -5,6 +5,7 @@ import {
   CircleStackIcon,
   HomeIcon,
   PhoneIcon,
+  QrCodeIcon,
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline';
 import { useState, type ComponentType, type FormEvent, type SVGProps } from 'react';
@@ -22,6 +23,7 @@ type NavItem = {
 const ALL_NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Trang chủ', icon: HomeIcon },
   { to: '/check', label: 'Kiểm tra lừa đảo', icon: ShieldCheckIcon },
+  { to: '/qr-guard', label: 'Quét mã QR / URL', icon: QrCodeIcon },
   { to: '/assistant', label: 'Trợ lý AI', icon: ChatBubbleLeftRightIcon },
   { to: '/tracker', label: 'Kho lừa đảo', icon: CircleStackIcon },
   { to: '/awareness', label: 'Cảnh báo & Kiến thức', icon: BellAlertIcon, badge: 'Mới' },
@@ -106,7 +108,7 @@ function QuickCheck({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="theme-light card flex h-full flex-col overflow-y-auto p-4">
+    <div className="theme-light sidebar-glass flex h-full flex-col overflow-y-auto p-4">
       {/* Khối thương hiệu */}
       <Link
         to="/"
@@ -134,7 +136,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-brand/10 text-brand ring-1 ring-brand/25 shadow-[0_6px_16px_-8px_rgba(47,99,232,0.6)]'
-                      : 'text-ink-soft hover:bg-surface-soft hover:text-ink'
+                      : 'text-ink-soft hover:bg-white/70 hover:text-ink'
                   }`
                 }
               >

@@ -1,6 +1,6 @@
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Starfield from './Starfield';
 import TopBar from './TopBar';
@@ -8,11 +8,14 @@ import TopBar from './TopBar';
 export default function Layout() {
   // Menu di động tự đóng khi chọn mục (Sidebar gọi onNavigate)
   const [menuOpen, setMenuOpen] = useState(false);
+  // Chỉ Trang chủ có hiệu ứng trời đêm → trời sáng; các trang công cụ luôn dùng nền sáng.
+  const { pathname } = useLocation();
+  const isHome = pathname === '/' || pathname === '';
 
   return (
     <div className="relative isolate min-h-screen text-ink lg:p-6">
-      <Starfield />
-      <div className="relative mx-auto min-h-screen max-w-[1440px] overflow-hidden lg:min-h-[calc(100vh-3rem)] lg:rounded-[28px] lg:bg-surface/35 lg:shadow-[var(--shadow-card)] transition-colors">
+      <Starfield forceDay={!isHome} />
+      <div className="relative mx-auto min-h-screen max-w-[1440px] overflow-clip lg:min-h-[calc(100vh-3rem)] lg:rounded-[28px] lg:bg-surface/35 lg:shadow-[var(--shadow-card)] transition-colors">
         {/* Dải tinh vân mờ phía trên */}
         <div className="hero-gradient pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-60" aria-hidden="true" />
 

@@ -1,6 +1,8 @@
+import asyncio
 import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from typing import Optional, List
 from datetime import datetime, timezone
@@ -12,6 +14,7 @@ from gemini_helpers import generate_followup_questions, analyze_with_gemini
 import local_db
 from news_helpers import get_news, peek_news
 import assistant_helpers
+from qr_guard_helpers import scan_qr_or_url
 
 # Tự động khởi tạo SQLite local + dữ liệu mẫu khi chưa dùng Firebase
 local_db.init_local_db()
@@ -118,6 +121,11 @@ class SimilarScamRequest(BaseModel):
     type: Optional[str] = None
 
 
+class QRScanRequest(BaseModel):
+    url: str
+    inputType: Optional[str] = "DIRECT_URL"
+
+
 @app.get("/api/hello")
 def read_root():
     return {"message": "Xin chào từ máy chủ Python ZooZone!"}
@@ -130,6 +138,27 @@ def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "version": "1.0.0",
     }
+
+
+@app.post("/api/qr-scan")
+@app.post("/api/scan")
+async def qr_scan_endpoint(request: QRScanRequest):
+    """Quét và phân tích an toàn mã QR / đường dẫn URL."""
+    try:
+        result = await asyncio.to_thread(
+            scan_qr_or_url,
+            request.url,
+            request.inputType or "DIRECT_URL",
+        )
+        return result
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+    except Exception as exc:
+        print(f"[QR_GUARD] Lỗi quét URL: {exc}")
+        return JSONResponse(
+            status_code=500,
+            content={"error": f"Đã xảy ra lỗi kỹ thuật trong quá trình phân tích URL: {exc}"},
+        )
 
 
 @app.get("/api/news")

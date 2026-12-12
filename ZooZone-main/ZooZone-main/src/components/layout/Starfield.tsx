@@ -20,7 +20,7 @@ function skyProgress() {
  * data-sky="day" (để card/chữ đổi màu) trên thẻ <html>.
  * Tự dừng khi tab bị ẩn; chỉ vẽ tĩnh nếu người dùng bật "giảm chuyển động".
  */
-export default function Starfield() {
+export default function Starfield({ forceDay = false }: { forceDay?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dayRef = useRef(0);
 
@@ -32,7 +32,7 @@ export default function Starfield() {
 
     function apply() {
       frame = 0;
-      const day = skyProgress();
+      const day = forceDay ? 1 : skyProgress();
       if (Math.abs(day - dayRef.current) > 0.004 || day === 0 || day === 1) {
         dayRef.current = day;
         root.style.setProperty('--day', day.toFixed(3));
@@ -52,7 +52,15 @@ export default function Starfield() {
       if (!frame) frame = requestAnimationFrame(apply);
     }
 
+    // Lần đầu tải trang: đặt màu ngay, không chạy hiệu ứng chuyển (tránh nháy tối → sáng)
+    const firstLoad = !root.dataset.skyReady;
+    if (firstLoad) root.style.transition = 'none';
     apply();
+    if (firstLoad) {
+      void root.offsetHeight; // ép trình duyệt áp dụng màu trước khi bật lại hiệu ứng
+      root.style.removeProperty('transition');
+      root.dataset.skyReady = '1';
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
@@ -63,7 +71,7 @@ export default function Starfield() {
       root.style.removeProperty('--dawn');
       delete root.dataset.sky;
     };
-  }, []);
+  }, [forceDay]);
 
   // Vẽ sao, sao băng và sao lấp lánh ban ngày
   useEffect(() => {
@@ -277,7 +285,7 @@ export default function Starfield() {
       />
       {/* Bầu trời ban ngày: xanh nhạt phía trên, trắng dần phía dưới */}
       <div
-        className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(150,190,255,0.55),transparent_70%),linear-gradient(180deg,#cddfff_0%,#e4edff_45%,#f6f9ff_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(170,185,250,0.45),transparent_70%),linear-gradient(180deg,#d3dcf6_0%,#e2e7f7_45%,#eef0fa_100%)]"
         style={{ opacity: 'var(--day, 0)' }}
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />

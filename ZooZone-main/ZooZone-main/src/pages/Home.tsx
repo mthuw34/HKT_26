@@ -321,10 +321,6 @@ export default function Home() {
             </ul>
           </section>
       </div>
-
-      <p className="text-[11px] text-muted lg:col-span-2">
-        * Biểu đồ thống kê hiện dùng số liệu minh hoạ.
-      </p>
     </div>
     </>
   );
