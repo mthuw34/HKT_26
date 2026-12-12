@@ -1,0 +1,19 @@
+# Lưu trữ nén & file tạm
+*.zip
+*.log
+
+# Biến môi trường & khóa bí mật
+.env
+*.env.local
+serviceAccountKey*.json
+
+# Node.js / Frontend
+node_modules/
+dist/
+dist-ssr/
+
+# Python / Backend
+venv/
+__pycache__/
+*.py[cod]
+*.db

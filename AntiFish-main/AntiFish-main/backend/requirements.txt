@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+scikit-learn==1.7.2
+joblib
+pandas
+numpy
+google-genai
+python-dotenv
+firebase-admin
+requests
+beautifulsoup4
+feedparser
