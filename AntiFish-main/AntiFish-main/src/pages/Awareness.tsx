@@ -458,23 +458,15 @@ export default function Awareness() {
       : filteredItems.filter((i) => !topStoryIds.has(i.id));
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
-      {/* ── Page header ──────────────────────────────────────────────────── */}
-      <header className="mb-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-4xl font-extrabold text-white tracking-tight">
-              Cảnh báo &amp; Kiến thức chống lừa đảo
-            </h1>
-            <p className="mt-2 text-slate-400 text-base max-w-xl">
-              Cập nhật các chiến dịch phishing mới nhất, thủ đoạn lừa đảo phổ biến và cách bảo vệ bản thân an toàn trên mạng.
-            </p>
-          </div>
+    <div>
+      {/* ── Page header (tiêu đề trang nằm ở TopBar) ─────────────────────── */}
+      <header className="mb-6">
+        <div className="flex flex-wrap items-start justify-end gap-4">
 
           <button
             onClick={() => setHelpOpen((o) => !o)}
             aria-expanded={helpOpen}
-            className="flex items-center gap-2 bg-red-500/10 border border-red-400/40 text-red-300 hover:bg-red-500/20 text-sm font-semibold px-4 py-3 rounded-lg transition-all duration-200 min-h-11"
+            className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 text-sm font-semibold px-4 py-3 rounded-lg transition-all duration-200 min-h-11"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -487,8 +479,8 @@ export default function Awareness() {
         </div>
 
         {helpOpen && (
-          <div className="mt-4 bg-red-500/5 border border-red-400/30 rounded-xl p-5">
-            <p className="text-base font-semibold text-red-300 mb-3">
+          <div className="mt-4 bg-red-50 border border-red-200 rounded-xl p-5">
+            <p className="text-base font-semibold text-red-700 mb-3">
               Nếu bạn nghi ngờ vừa nhận hoặc đã lỡ tương tác với tin nhắn lừa đảo:
             </p>
             <ol className="space-y-3">
@@ -499,10 +491,10 @@ export default function Awareness() {
                 'Phản ánh tới đầu số 156/5656, cổng canhbao.khonggianmang.vn hoặc trình báo cơ quan công an gần nhất.',
               ].map((step, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="shrink-0 w-7 h-7 rounded-full bg-red-400/20 border border-red-400/40 text-red-300 text-sm font-bold flex items-center justify-center mt-0.5">
+                  <span className="shrink-0 w-7 h-7 rounded-full bg-red-50 border border-red-200 text-red-700 text-sm font-bold flex items-center justify-center mt-0.5">
                     {i + 1}
                   </span>
-                  <span className="text-slate-300 text-base leading-relaxed">{step}</span>
+                  <span className="text-ink-soft text-base leading-relaxed">{step}</span>
                 </li>
               ))}
             </ol>
@@ -518,7 +510,7 @@ export default function Awareness() {
             onClick={() => setSidebarOpen((o) => !o)}
             aria-expanded={sidebarOpen}
             aria-controls="sidebar-filters"
-            className="md:hidden w-full flex items-center justify-between bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-slate-300 font-semibold text-base mb-2 min-h-11"
+            className="md:hidden w-full flex items-center justify-between card px-4 py-3 text-ink-soft font-semibold text-base mb-2 min-h-11"
           >
             <span className="flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -528,7 +520,7 @@ export default function Awareness() {
               </svg>
               Bộ lọc
               {hasActiveFilters && (
-                <span className="text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30 px-1.5 py-0.5 rounded-full">
+                <span className="text-xs bg-blue-50 text-brand border border-blue-200 px-1.5 py-0.5 rounded-full">
                   Đang lọc
                 </span>
               )}
@@ -538,11 +530,11 @@ export default function Awareness() {
 
           <div
             id="sidebar-filters"
-            className={`${sidebarOpen ? 'block' : 'hidden'} md:block bg-slate-900/50 border border-slate-800 rounded-xl p-5 space-y-6`}
+            className={`${sidebarOpen ? 'block' : 'hidden'} md:block card p-5 space-y-6`}
           >
             {/* Search */}
             <div>
-              <label htmlFor="awareness-search" className="block text-sm font-semibold text-slate-300 mb-2">
+              <label htmlFor="awareness-search" className="block text-sm font-semibold text-ink-soft mb-2">
                 Tìm kiếm
               </label>
               <input
@@ -551,13 +543,13 @@ export default function Awareness() {
                 placeholder="Từ khóa, nguồn, danh mục…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all text-base min-h-11"
+                className="w-full px-3 py-2.5 bg-surface-soft border border-line rounded-lg text-ink-soft placeholder-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all text-base min-h-11"
               />
             </div>
 
             {/* Content Type */}
             <fieldset>
-              <legend className="text-sm font-semibold text-slate-300 mb-2">Loại nội dung</legend>
+              <legend className="text-sm font-semibold text-ink-soft mb-2">Loại nội dung</legend>
               <div className="space-y-1">
                 {ALL_CONTENT_TYPES.map(({ type, label }) => (
                   <label key={type} className="flex items-center gap-2.5 cursor-pointer min-h-11">
@@ -565,9 +557,9 @@ export default function Awareness() {
                       type="checkbox"
                       checked={contentTypeFilters.has(type)}
                       onChange={() => toggleContentType(type)}
-                      className="w-4 h-4 rounded border-slate-600 bg-slate-800 accent-blue-500"
+                      className="w-4 h-4 rounded border-line bg-surface-soft accent-brand"
                     />
-                    <span className="text-slate-300 text-base">{label}</span>
+                    <span className="text-ink-soft text-base">{label}</span>
                   </label>
                 ))}
               </div>
@@ -576,7 +568,7 @@ export default function Awareness() {
             {/* Risk level */}
             {viewMode !== 'learn' && (
               <fieldset>
-                <legend className="text-sm font-semibold text-slate-300 mb-2">Mức độ rủi ro</legend>
+                <legend className="text-sm font-semibold text-ink-soft mb-2">Mức độ rủi ro</legend>
                 <div className="space-y-1">
                   {ALL_RISKS.map((r) => (
                     <label key={r} className="flex items-center gap-2.5 cursor-pointer min-h-11">
@@ -584,9 +576,9 @@ export default function Awareness() {
                         type="checkbox"
                         checked={riskFilters.has(r)}
                         onChange={() => toggleRisk(r)}
-                        className="w-4 h-4 rounded border-slate-600 bg-slate-800 accent-blue-500"
+                        className="w-4 h-4 rounded border-line bg-surface-soft accent-brand"
                       />
-                      <span className="text-slate-300 text-base">{RISK_FILTER_LABELS[r]}</span>
+                      <span className="text-ink-soft text-base">{RISK_FILTER_LABELS[r]}</span>
                     </label>
                   ))}
                 </div>
@@ -596,7 +588,7 @@ export default function Awareness() {
             {/* Category */}
             {ALL_CATEGORIES.length > 0 && (
               <fieldset>
-                <legend className="text-sm font-semibold text-slate-300 mb-2">Danh mục</legend>
+                <legend className="text-sm font-semibold text-ink-soft mb-2">Danh mục</legend>
                 <div className="space-y-1">
                   {ALL_CATEGORIES.map((cat) => (
                     <label key={cat} className="flex items-center gap-2.5 cursor-pointer min-h-11">
@@ -604,9 +596,9 @@ export default function Awareness() {
                         type="checkbox"
                         checked={categoryFilters.has(cat)}
                         onChange={() => toggleCategory(cat)}
-                        className="w-4 h-4 rounded border-slate-600 bg-slate-800 accent-blue-500"
+                        className="w-4 h-4 rounded border-line bg-surface-soft accent-brand"
                       />
-                      <span className="text-slate-300 text-base">{cat}</span>
+                      <span className="text-ink-soft text-base">{cat}</span>
                     </label>
                   ))}
                 </div>
@@ -616,7 +608,7 @@ export default function Awareness() {
             {/* Time range */}
             {viewMode !== 'learn' && (
               <fieldset>
-                <legend className="text-sm font-semibold text-slate-300 mb-2">Khoảng thời gian</legend>
+                <legend className="text-sm font-semibold text-ink-soft mb-2">Khoảng thời gian</legend>
                 <div className="space-y-1">
                   {(
                     [
@@ -633,9 +625,9 @@ export default function Awareness() {
                         value={val}
                         checked={timeRange === val}
                         onChange={() => setTimeRange(val)}
-                        className="w-4 h-4 border-slate-600 bg-slate-800 accent-blue-500"
+                        className="w-4 h-4 border-line bg-surface-soft accent-brand"
                       />
-                      <span className="text-slate-300 text-base">{label}</span>
+                      <span className="text-ink-soft text-base">{label}</span>
                     </label>
                   ))}
                 </div>
@@ -644,14 +636,14 @@ export default function Awareness() {
 
             {/* Sort */}
             <div>
-              <label htmlFor="sort-select" className="block text-sm font-semibold text-slate-300 mb-2">
+              <label htmlFor="sort-select" className="block text-sm font-semibold text-ink-soft mb-2">
                 Sắp xếp theo
               </label>
               <select
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortBy)}
-                className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent text-base min-h-11"
+                className="w-full px-3 py-2.5 bg-surface-soft border border-line rounded-lg text-ink-soft focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand text-base min-h-11"
               >
                 {SORT_OPTIONS[viewMode].map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -665,7 +657,7 @@ export default function Awareness() {
             <button
               onClick={resetFilters}
               disabled={!hasActiveFilters}
-              className="w-full py-3 rounded-lg border border-slate-600 text-slate-300 hover:text-white hover:border-slate-400 font-semibold text-base transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed min-h-11"
+              className="w-full py-3 rounded-lg bg-white border border-line text-ink-soft hover:text-ink hover:bg-surface-soft font-semibold text-base transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed min-h-11"
             >
               Đặt lại tất cả bộ lọc
             </button>
@@ -677,20 +669,20 @@ export default function Awareness() {
           {/* ── Guidance panel ─────────────────────────────────────────── */}
           <section
             aria-label="Cần làm gì khi nhận được tin nhắn đáng ngờ"
-            className="bg-blue-500/5 border border-blue-400/20 rounded-xl overflow-hidden"
+            className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden"
           >
             <button
               onClick={() => setGuidanceOpen((o) => !o)}
               aria-expanded={guidanceOpen}
-              className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-blue-500/10 transition-colors duration-200 min-h-11"
+              className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-blue-100 transition-colors duration-200 min-h-11"
             >
               <span className="flex items-center gap-2.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-400 shrink-0" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-brand shrink-0" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
                   <line x1="12" y1="8" x2="12" y2="12" />
                   <line x1="12" y1="16" x2="12.01" y2="16" />
                 </svg>
-                <span className="text-base font-bold text-white">
+                <span className="text-base font-bold text-ink">
                   Khi nhận được tin nhắn/email đáng ngờ — bạn cần làm gì?
                 </span>
               </span>
@@ -698,7 +690,7 @@ export default function Awareness() {
             </button>
 
             {guidanceOpen && (
-              <div className="px-5 pb-5 border-t border-blue-400/10">
+              <div className="px-5 pb-5 border-t border-blue-200">
                 <ol className="mt-4 space-y-3">
                   {[
                     {
@@ -719,28 +711,28 @@ export default function Awareness() {
                     },
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="shrink-0 w-7 h-7 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-300 text-sm font-bold flex items-center justify-center mt-0.5">
+                      <span className="shrink-0 w-7 h-7 rounded-full bg-blue-50 border border-blue-200 text-brand text-sm font-bold flex items-center justify-center mt-0.5">
                         {i + 1}
                       </span>
                       <div>
-                        <span className="text-base font-semibold text-white">{item.step}</span>
-                        <span className="text-slate-400 text-base"> {item.detail}</span>
+                        <span className="text-base font-semibold text-ink">{item.step}</span>
+                        <span className="text-ink-soft text-base"> {item.detail}</span>
                       </div>
                     </li>
                   ))}
                 </ol>
 
-                <div className="mt-5 border-t border-blue-400/10 pt-4">
+                <div className="mt-5 border-t border-blue-200 pt-4">
                   <button
                     onClick={() => setAlreadyClickedOpen((o) => !o)}
                     aria-expanded={alreadyClickedOpen}
-                    className="flex items-center gap-2 text-base text-yellow-300 font-semibold hover:text-yellow-200 transition-colors min-h-11"
+                    className="flex items-center gap-2 text-base text-yellow-700 font-semibold hover:text-yellow-700 transition-colors min-h-11"
                   >
                     <Chevron open={alreadyClickedOpen} />
                     Tôi đã lỡ bấm vào đường link — phải làm sao?
                   </button>
                   {alreadyClickedOpen && (
-                    <ol className="mt-3 space-y-3 pl-2 border-l-2 border-yellow-400/30">
+                    <ol className="mt-3 space-y-3 pl-2 border-l-2 border-yellow-200">
                       {[
                         'Giữ bình tĩnh nhưng xử lý thật nhanh.',
                         'Ngắt kết nối internet (tắt Wi-Fi/4G hoặc rút dây mạng) để chặn mã độc trao đổi dữ liệu.',
@@ -751,10 +743,10 @@ export default function Awareness() {
                         'Trình báo sự việc tại cơ quan công an gần nhất hoặc gửi cảnh báo tại canhbao.khonggianmang.vn.',
                       ].map((step, i) => (
                         <li key={i} className="flex items-start gap-3">
-                          <span className="shrink-0 w-7 h-7 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-sm font-bold flex items-center justify-center mt-0.5">
+                          <span className="shrink-0 w-7 h-7 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-700 text-sm font-bold flex items-center justify-center mt-0.5">
                             {i + 1}
                           </span>
-                          <span className="text-slate-300 text-base leading-relaxed">{step}</span>
+                          <span className="text-ink-soft text-base leading-relaxed">{step}</span>
                         </li>
                       ))}
                     </ol>
@@ -767,7 +759,7 @@ export default function Awareness() {
           {/* ── Top stories ─────────────────────────────────────────────── */}
           {viewMode !== 'learn' && leadStory && (
             <section aria-label="Tin nổi bật" className="mb-0">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-3">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-ink-soft mb-3">
                 Tin nổi bật
               </h2>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -788,31 +780,31 @@ export default function Awareness() {
           {/* ── Post grid ──────────────────────────────────────────────── */}
           <section aria-label="Cảnh báo lừa đảo và tài liệu học tập">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div role="group" aria-label="Chế độ xem" className="flex rounded-lg border border-slate-700 overflow-hidden text-sm font-semibold">
+              <div role="group" aria-label="Chế độ xem" className="flex rounded-lg border border-line overflow-hidden text-sm font-semibold">
                 <button
                   onClick={setAllView}
                   aria-pressed={viewMode === 'all'}
-                  className={`px-4 py-2 min-h-11 transition-colors duration-200 ${viewMode === 'all' ? 'bg-blue-500 text-white' : 'bg-slate-900 text-slate-400 hover:text-white'}`}
+                  className={`px-4 py-2 min-h-11 transition-colors duration-200 ${viewMode === 'all' ? 'bg-brand text-white' : 'bg-surface-soft text-ink-soft hover:text-ink hover:bg-surface-soft'}`}
                 >
                   Tất cả
                 </button>
                 <button
                   onClick={setNewsView}
                   aria-pressed={viewMode === 'news'}
-                  className={`px-4 py-2 min-h-11 border-x border-slate-700 transition-colors duration-200 ${viewMode === 'news' ? 'bg-blue-500 text-white' : 'bg-slate-900 text-slate-400 hover:text-white'}`}
+                  className={`px-4 py-2 min-h-11 border-x border-line transition-colors duration-200 ${viewMode === 'news' ? 'bg-brand text-white' : 'bg-surface-soft text-ink-soft hover:text-ink hover:bg-surface-soft'}`}
                 >
                   Tin mới nhất
                 </button>
                 <button
                   onClick={setLearnView}
                   aria-pressed={viewMode === 'learn'}
-                  className={`px-4 py-2 min-h-11 transition-colors duration-200 ${viewMode === 'learn' ? 'bg-blue-500 text-white' : 'bg-slate-900 text-slate-400 hover:text-white'}`}
+                  className={`px-4 py-2 min-h-11 transition-colors duration-200 ${viewMode === 'learn' ? 'bg-brand text-white' : 'bg-surface-soft text-ink-soft hover:text-ink hover:bg-surface-soft'}`}
                 >
                   Kiến thức
                 </button>
               </div>
               {hasActiveFilters && (
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-ink-soft">
                   Hiển thị {gridItems.length} /{' '}
                   {viewMode === 'news'
                     ? NEWS_ITEMS.length
@@ -825,11 +817,11 @@ export default function Awareness() {
             </div>
 
             {gridItems.length === 0 ? (
-              <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 text-center">
-                <p className="text-slate-400 text-base mb-3">Không có bài viết nào phù hợp với bộ lọc hiện tại.</p>
+              <div className="card p-8 text-center">
+                <p className="text-ink-soft text-base mb-3">Không có bài viết nào phù hợp với bộ lọc hiện tại.</p>
                 <button
                   onClick={resetFilters}
-                  className="text-blue-400 hover:text-blue-300 text-base font-semibold underline underline-offset-2"
+                  className="text-brand hover:text-brand text-base font-semibold underline underline-offset-2"
                 >
                   Đặt lại bộ lọc
                 </button>

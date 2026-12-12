@@ -140,10 +140,10 @@ export default function ScamTracker() {
   };
 
   const getSeverityColor = (severity: number) => {
-    if (severity >= 8) return 'text-red-400';
-    if (severity >= 6) return 'text-orange-400';
-    if (severity >= 4) return 'text-yellow-400';
-    return 'text-green-400';
+    if (severity >= 8) return 'text-red-700';
+    if (severity >= 6) return 'text-orange-700';
+    if (severity >= 4) return 'text-yellow-700';
+    return 'text-green-700';
   };
 
   const getCategoryIcon = (category: ScamCategory) => {
@@ -156,11 +156,7 @@ export default function ScamTracker() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-16">
-      <h1 className="text-4xl font-extrabold text-white tracking-tight">Kho dữ liệu lừa đảo</h1>
-      <p className="mt-3 text-slate-400 mb-8">
-        Duyệt danh sách, tra cứu theo tổ chức và tìm kiếm các vụ lừa đảo tương tự đã được ghi nhận.
-      </p>
+    <div>
 
       {/* Category Selection */}
       <div className="flex flex-wrap gap-4 mb-8">
@@ -170,8 +166,8 @@ export default function ScamTracker() {
             onClick={() => setSelectedCategory(category)}
             className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all ${
               selectedCategory === category
-                ? 'bg-blue-600 text-white'
-                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                ? 'bg-brand text-white'
+                : 'bg-white text-ink-soft border border-line hover:bg-surface-soft'
             }`}
           >
             <span className="text-2xl">{getCategoryIcon(category)}</span>
@@ -183,11 +179,11 @@ export default function ScamTracker() {
       {/* Search Tools */}
       <div className="grid lg:grid-cols-2 gap-6 mb-8">
         {/* Find Similar Scams */}
-        <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
-          <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+        <div className="card p-6">
+          <h3 className="text-lg font-semibold text-ink mb-3 flex items-center gap-2">
             🔍 Tìm lừa đảo tương tự
           </h3>
-          <p className="text-sm text-slate-400 mb-4">
+          <p className="text-sm text-ink-soft mb-4">
             Dán nội dung {selectedCategory === 'all' ? 'đáng ngờ' : CATEGORY_LABELS[selectedCategory].toLowerCase()} để tìm các vụ lừa đảo tương tự trong cơ sở dữ liệu
           </p>
           <textarea
@@ -198,23 +194,23 @@ export default function ScamTracker() {
                 ? 'Dán nội dung đáng ngờ vào đây...'
                 : `Dán nội dung ${CATEGORY_LABELS[selectedCategory].toLowerCase()} vào đây...`
             }
-            className="w-full bg-slate-900 text-white rounded-lg p-3 border border-slate-600 focus:border-blue-500 focus:outline-none mb-3 min-h-[100px]"
+            className="w-full bg-surface-soft text-ink rounded-lg p-3 border border-line focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none mb-3 min-h-[100px]"
           />
           <button
             onClick={findSimilarScams}
             disabled={!userContent.trim() || loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-2 px-4 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Tìm vụ việc tương tự
           </button>
         </div>
 
         {/* Search by Company */}
-        <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
-          <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+        <div className="card p-6">
+          <h3 className="text-lg font-semibold text-ink mb-3 flex items-center gap-2">
             🏢 Tra cứu theo tổ chức / thương hiệu
           </h3>
-          <p className="text-sm text-slate-400 mb-4">
+          <p className="text-sm text-ink-soft mb-4">
             Nhập tên ngân hàng, công ty hoặc cơ quan để xem các vụ giả mạo liên quan
           </p>
           <input
@@ -223,12 +219,12 @@ export default function ScamTracker() {
             onChange={(e) => setCompanyName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && searchByCompany()}
             placeholder="VD: Vietcombank, MoMo, PayPal, Amazon, Công an..."
-            className="w-full bg-slate-900 text-white rounded-lg p-3 border border-slate-600 focus:border-blue-500 focus:outline-none mb-3"
+            className="w-full bg-surface-soft text-ink rounded-lg p-3 border border-line focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none mb-3"
           />
           <button
             onClick={searchByCompany}
             disabled={!companyName.trim() || loading}
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2 px-4 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Tra cứu tổ chức
           </button>
@@ -237,23 +233,23 @@ export default function ScamTracker() {
 
       {/* Show active search indicator and reset button */}
       {searchMode !== 'browse' && (
-        <div className="mb-6 bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 flex items-center justify-between">
+        <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-blue-400 font-semibold">
+            <span className="text-brand font-semibold">
               {searchMode === 'similar' ? '🔍 Kết quả tìm lừa đảo tương tự' : '🏢 Kết quả tra cứu theo tổ chức'}
             </span>
             {searchMode === 'similar' && selectedCategory !== 'all' && (
-              <span className="text-sm text-slate-400">
+              <span className="text-sm text-ink-soft">
                 cho loại {CATEGORY_LABELS[selectedCategory].toLowerCase()}
               </span>
             )}
             {searchMode === 'company' && (
-              <span className="text-sm text-slate-400">với từ khóa "{companyName}"</span>
+              <span className="text-sm text-ink-soft">với từ khóa "{companyName}"</span>
             )}
           </div>
           <button
             onClick={resetToBrowse}
-            className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition-all"
+            className="px-4 py-2 bg-white hover:bg-surface-soft text-ink-soft border border-line font-semibold rounded-lg transition-all"
           >
             Xem tất cả
           </button>
@@ -262,19 +258,19 @@ export default function ScamTracker() {
 
       {/* Error banner */}
       {errorMessage && (
-        <div className="mb-6 bg-red-500/10 border border-red-500/30 rounded-lg p-4">
-          <p className="text-red-400 text-sm font-medium">Lỗi tải dữ liệu: {errorMessage}</p>
+        <div className="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
+          <p className="text-red-700 text-sm font-medium">Lỗi tải dữ liệu: {errorMessage}</p>
         </div>
       )}
 
       {/* Scams List */}
       {loading ? (
-        <div className="text-center text-slate-400 py-12">
+        <div className="text-center text-ink-soft py-12">
           Đang tải dữ liệu lừa đảo...
         </div>
       ) : scams.length === 0 ? (
-        <div className="bg-slate-800 rounded-lg p-8 text-center">
-          <p className="text-slate-400">
+        <div className="card p-8 text-center">
+          <p className="text-ink-soft">
             {searchMode === 'browse'
               ? selectedCategory === 'all'
                 ? 'Chưa có dữ liệu lừa đảo nào trong cơ sở dữ liệu.'
@@ -287,7 +283,7 @@ export default function ScamTracker() {
       ) : (
         <div className="space-y-4">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-white">
+            <h2 className="text-xl font-bold text-ink">
               Tìm thấy {scams.length} vụ lừa đảo
             </h2>
           </div>
@@ -296,20 +292,20 @@ export default function ScamTracker() {
             {scams.map((scam) => (
               <div
                 key={scam.scam_id}
-                className="bg-slate-800 rounded-lg p-5 border border-slate-700 hover:border-slate-600 transition-all"
+                className="card p-5 transition-all"
               >
                 <div className="flex justify-between items-start mb-3 gap-3">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h3 className="font-semibold text-white text-lg">{scam.title}</h3>
+                    <h3 className="font-semibold text-ink text-lg">{scam.title}</h3>
                     {selectedCategory === 'all' && (
-                      <span className="px-2 py-1 rounded text-xs font-medium bg-slate-700 text-slate-300">
+                      <span className="px-2 py-1 rounded text-xs font-medium bg-surface-soft text-ink-soft">
                         {TYPE_LABELS[scam.type] || scam.type}
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     {scam.similarity_score !== undefined && (
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-300">
+                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-brand">
                         Trùng khớp {Math.round(scam.similarity_score * 100)}%
                       </span>
                     )}
@@ -319,9 +315,9 @@ export default function ScamTracker() {
                   </div>
                 </div>
 
-                <p className="text-slate-400 mb-4">{scam.content}</p>
+                <p className="text-ink-soft mb-4">{scam.content}</p>
 
-                <div className="flex flex-wrap gap-4 text-sm text-slate-500">
+                <div className="flex flex-wrap gap-4 text-sm text-ink-soft">
                   <span>📊 Lượt báo cáo: {scam.report_count}</span>
                   <span>🔗 Nguồn: {scam.source}</span>
                   {scam.first_reported && (

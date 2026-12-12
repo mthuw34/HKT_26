@@ -6,25 +6,70 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+
+  /* Bảng màu pastel lấy cảm hứng từ dashboard tím – hồng – xanh ngọc */
+  --color-canvas: #e9ecf6;       /* nền trang ngoài cùng */
+  --color-surface: #ffffff;      /* nền card */
+  --color-surface-soft: #f5f6fc; /* nền phụ trong card */
+  --color-line: #eceef7;         /* viền mảnh */
+  --color-ink: #1e2140;          /* chữ chính */
+  --color-ink-soft: #4a4f6e;     /* chữ phụ */
+  --color-muted: #9ea3bd;        /* chữ mờ */
+  --color-brand: #5b5cf0;        /* nút chính (indigo) */
+  --color-brand-dark: #4646d6;
+  --color-violet: #8b6cf6;
+  --color-pink: #e58cf2;
+  --color-aqua: #5fd9f2;
+  --color-peach: #fbb46b;
+
+  --shadow-card: 0 10px 30px -12px rgba(76, 82, 160, 0.18);
+  --shadow-float: 0 18px 40px -16px rgba(91, 92, 240, 0.45);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
+@layer components {
+  /* Dải gradient pastel ở đầu khung ứng dụng */
+  .hero-gradient {
+    background:
+      radial-gradient(60% 120% at 12% 0%, #8c86ff 0%, transparent 60%),
+      radial-gradient(50% 120% at 48% 10%, #f0a6ee 0%, transparent 65%),
+      radial-gradient(55% 130% at 92% 0%, #7fe3f4 0%, transparent 60%),
+      linear-gradient(90deg, #9b8cff 0%, #f1b4ef 50%, #9fe9f6 100%);
+  }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #020617; /* slate-950 */
-  color: #f1f5f9; /* slate-100 */
+  /* Gradient cho card nổi bật (giống thẻ tín dụng trong mẫu) */
+  .card-gradient {
+    background:
+      radial-gradient(80% 90% at 100% 0%, rgba(127, 227, 244, 0.95) 0%, transparent 60%),
+      radial-gradient(70% 90% at 0% 100%, rgba(139, 108, 246, 0.95) 0%, transparent 65%),
+      linear-gradient(135deg, #8b6cf6 0%, #b98cf6 45%, #6fd8f3 100%);
+  }
+
+  .card {
+    background-color: var(--color-surface);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
 }

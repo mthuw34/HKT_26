@@ -41,28 +41,28 @@ export interface PostCardData extends AlertCardData {
 const TYPE_META: Record<PostType, { label: string; color: string; chipClass: string }> = {
   news: {
     label: 'Tin tức',
-    color: 'text-blue-300',
-    chipClass: 'bg-blue-500/10 border-blue-500/30 text-blue-300',
+    color: 'text-brand',
+    chipClass: 'bg-blue-50 border-blue-200 text-brand',
   },
   guide: {
     label: 'Hướng dẫn',
-    color: 'text-teal-300',
-    chipClass: 'bg-teal-500/10 border-teal-500/30 text-teal-300',
+    color: 'text-teal-700',
+    chipClass: 'bg-teal-50 border-teal-200 text-teal-700',
   },
   checklist: {
     label: 'Checklist',
-    color: 'text-orange-300',
-    chipClass: 'bg-orange-500/10 border-orange-500/30 text-orange-300',
+    color: 'text-orange-700',
+    chipClass: 'bg-orange-50 border-orange-200 text-orange-700',
   },
   case_study: {
     label: 'Tình huống',
-    color: 'text-purple-300',
-    chipClass: 'bg-purple-500/10 border-purple-500/30 text-purple-300',
+    color: 'text-purple-700',
+    chipClass: 'bg-purple-50 border-purple-200 text-purple-700',
   },
   stats: {
     label: 'Thống kê',
-    color: 'text-sky-300',
-    chipClass: 'bg-sky-500/10 border-sky-500/30 text-sky-300',
+    color: 'text-sky-700',
+    chipClass: 'bg-sky-50 border-sky-200 text-sky-700',
   },
 };
 
@@ -73,9 +73,9 @@ const RISK_LABEL: Record<RiskLevel, string> = {
 };
 
 const RISK_CHIP: Record<RiskLevel, string> = {
-  High: 'bg-red-400/10 border-red-400/40 text-red-300',
-  Medium: 'bg-yellow-400/10 border-yellow-400/40 text-yellow-300',
-  Low: 'bg-green-400/10 border-green-400/40 text-green-300',
+  High: 'bg-red-50 border-red-200 text-red-700',
+  Medium: 'bg-yellow-50 border-yellow-200 text-yellow-700',
+  Low: 'bg-green-50 border-green-200 text-green-700',
 };
 
 const CATEGORY_GUIDANCE: Record<string, { n: string; text: string }[]> = {
@@ -212,7 +212,7 @@ function TagRow({ item }: { item: PostCardData }) {
   }
 
   if (item.category) {
-    chips.push({ label: item.category, cls: 'bg-slate-700/50 border-slate-600 text-slate-300' });
+    chips.push({ label: item.category, cls: 'bg-surface-soft border-line text-ink-soft' });
   }
 
   const MAX_VISIBLE = 3;
@@ -220,12 +220,12 @@ function TagRow({ item }: { item: PostCardData }) {
   const overflow = chips.length - MAX_VISIBLE;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-800 mt-auto">
+    <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-line mt-auto">
       {visible.map((c) => (
         <Chip key={c.label} label={c.label} className={c.cls} />
       ))}
       {overflow > 0 && (
-        <Chip label={`+${overflow}`} className="bg-slate-700/50 border-slate-600 text-slate-400" />
+        <Chip label={`+${overflow}`} className="bg-surface-soft border-line text-ink-soft" />
       )}
     </div>
   );
@@ -265,14 +265,14 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
       id={item.id}
       className={`flex ${
         isHeadline ? 'flex-row' : 'flex-col'
-      } bg-slate-900/60 rounded-xl border border-slate-800 shadow-lg overflow-hidden hover:border-slate-600 transition-colors duration-200`}
+      } card overflow-hidden transition-colors duration-200`}
       aria-label={item.title}
     >
       {/* ── Media area ─────────────────────────────────────────────────── */}
       <div
         className={`relative ${
           isHeadline ? 'w-24 shrink-0' : `${mediaH} shrink-0`
-        } bg-slate-950 overflow-hidden`}
+        } bg-surface-soft overflow-hidden`}
       >
         {item.imageUrl && !imgError ? (
           <img
@@ -286,20 +286,20 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
         ) : (
           <MediaIcon postType={item.postType} />
         )}
-        <div className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-slate-900/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-surface/80 to-transparent pointer-events-none" />
       </div>
 
       {/* ── Body ───────────────────────────────────────────────────────── */}
       <div className="flex flex-col flex-1 p-4 gap-2 min-w-0">
         <h3
-          className={`font-bold text-white leading-snug ${
+          className={`font-bold text-ink leading-snug ${
             isLead ? 'text-xl line-clamp-2' : isHeadline ? 'text-sm line-clamp-2' : 'text-base line-clamp-2'
           }`}
         >
           {item.title}
         </h3>
 
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-ink-soft leading-relaxed">
           {isNews ? (
             <>
               {item.source && <span>{item.source} &middot; </span>}
@@ -317,7 +317,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
         </p>
 
         {showSummary && (
-          <p className="text-slate-400 text-sm leading-relaxed line-clamp-3">
+          <p className="text-ink-soft text-sm leading-relaxed line-clamp-3">
             {item.summary}
           </p>
         )}
@@ -334,7 +334,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-linear-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
+                      className="inline-flex items-center gap-1.5 bg-brand hover:bg-brand-dark text-white text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
                     >
                       Đọc bài viết gốc
                       <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -344,14 +344,14 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
                       </svg>
                     </a>
                     {domain && (
-                      <span className="text-xs text-slate-500 pl-0.5">↗ {domain}</span>
+                      <span className="text-xs text-ink-soft pl-0.5">↗ {domain}</span>
                     )}
                   </div>
                 )}
                 <button
                   onClick={() => setWhatToDoOpen((o) => !o)}
                   aria-expanded={whatToDoOpen}
-                  className="inline-flex items-center gap-1.5 border border-slate-600 text-slate-300 hover:text-white hover:border-slate-400 text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
+                  className="inline-flex items-center gap-1.5 bg-white border border-line text-ink-soft hover:text-ink hover:bg-surface-soft text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
                 >
                   Cần làm gì?
                   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform duration-200 ${whatToDoOpen ? 'rotate-180' : ''}`}>
@@ -363,7 +363,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
               <button
                 onClick={() => setRichOpen((o) => !o)}
                 aria-expanded={richOpen}
-                className="inline-flex items-center gap-1.5 border border-teal-500/40 text-teal-300 hover:bg-teal-500/10 text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
+                className="inline-flex items-center gap-1.5 border border-teal-200 text-teal-700 hover:bg-teal-100 text-xs font-semibold px-3 py-2 rounded-lg transition-all duration-200 min-h-11"
               >
                 Mở hướng dẫn
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform duration-200 ${richOpen ? 'rotate-180' : ''}`}>
@@ -375,22 +375,22 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
         )}
 
         {whatToDoOpen && (
-          <div className="border-t border-slate-800 pt-3 mt-1 space-y-2">
-            <p className="text-xs font-semibold text-slate-300">{whatToDoHeading}</p>
+          <div className="border-t border-line pt-3 mt-1 space-y-2">
+            <p className="text-xs font-semibold text-ink-soft">{whatToDoHeading}</p>
             <ol className="space-y-1.5" aria-label="Các bước cần thực hiện">
               {whatToDoSteps.map((step) => (
                 <li key={step.n} className="flex items-start gap-2">
-                  <span className="shrink-0 w-5 h-5 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-300 text-xs font-bold flex items-center justify-center mt-0.5">
+                  <span className="shrink-0 w-5 h-5 rounded-full bg-blue-50 border border-blue-200 text-brand text-xs font-bold flex items-center justify-center mt-0.5">
                     {step.n}
                   </span>
-                  <span className="text-slate-300 text-xs leading-relaxed">{step.text}</span>
+                  <span className="text-ink-soft text-xs leading-relaxed">{step.text}</span>
                 </li>
               ))}
             </ol>
             <button
               onClick={() => setAlreadyClickedOpen((o) => !o)}
               aria-expanded={alreadyClickedOpen}
-              className="flex items-center gap-1.5 text-xs text-yellow-400 font-semibold hover:text-yellow-300 transition-colors min-h-11"
+              className="flex items-center gap-1.5 text-xs text-yellow-700 font-semibold hover:text-yellow-700 transition-colors min-h-11"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform duration-200 ${alreadyClickedOpen ? 'rotate-180' : ''}`}>
                 <polyline points="6 9 12 15 18 9" />
@@ -398,7 +398,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
               Tôi đã lỡ bấm vào — xử lý ngay?
             </button>
             {alreadyClickedOpen && (
-              <ol className="space-y-1.5 pl-2 border-l-2 border-yellow-400/30">
+              <ol className="space-y-1.5 pl-2 border-l-2 border-yellow-200">
                 {[
                   'Bình tĩnh nhưng hành động ngay lập tức.',
                   'Ngắt kết nối internet (tắt Wi-Fi/4G hoặc rút dây mạng) để ngăn mã độc truyền dữ liệu.',
@@ -409,10 +409,10 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
                   'Trình báo sự việc tới cơ quan công an gần nhất hoặc cổng canhbao.khonggianmang.vn.',
                 ].map((step, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="shrink-0 w-5 h-5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-bold flex items-center justify-center mt-0.5">
+                    <span className="shrink-0 w-5 h-5 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold flex items-center justify-center mt-0.5">
                       {i + 1}
                     </span>
-                    <span className="text-slate-300 text-xs leading-relaxed">{step}</span>
+                    <span className="text-ink-soft text-xs leading-relaxed">{step}</span>
                   </li>
                 ))}
               </ol>
@@ -421,7 +421,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
         )}
 
         {richOpen && item.richContent && (
-          <div className="border-t border-slate-800 pt-3 mt-1 text-slate-400 text-sm leading-relaxed">
+          <div className="border-t border-line pt-3 mt-1 text-ink-soft text-sm leading-relaxed">
             {item.richContent}
           </div>
         )}
@@ -435,7 +435,7 @@ export default function PostCard({ item, variant = 'default' }: PostCardProps) {
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
+        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 rounded-xl"
       >
         {card}
       </a>
